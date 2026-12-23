@@ -1,0 +1,321 @@
+pair_id,domain,teks,label,asal
+0,Informatika,Implementasi mekanisme caching mengeliminasi redundansi permintaan terhadap sumber daya yang identik sehingga latensi respons dapat diminimalkan.,1,sintetis_v1
+0,Informatika,"Cache menyimpan data yang sering diminta agar sistem tidak perlu mengambilnya berulang kali. Dengan begitu, sistem dapat merespons lebih cepat.",0,sintetis_v1
+1,Informatika,Normalisasi relasi basis data bertujuan mengurangi redundansi atribut dan menghindari anomali modifikasi melalui dekomposisi tabel.,1,sintetis_v1
+1,Informatika,Normalisasi membagi tabel database agar data tidak berulang dan perubahan data lebih aman.,0,sintetis_v1
+2,Informatika,Penggunaan algoritma enkripsi simetris mengandalkan ekuivalensi kunci pada tahapan enkripsi dan dekripsi informasi.,1,sintetis_v1
+2,Informatika,"Pada enkripsi simetris, pengirim dan penerima menggunakan kunci yang sama untuk mengunci dan membuka pesan.",0,sintetis_v1
+3,Informatika,Proses kompilasi mentransformasikan representasi kode sumber menjadi instruksi yang kompatibel dengan arsitektur eksekusi target.,1,sintetis_v1
+3,Informatika,Kompiler mengubah kode program menjadi instruksi yang bisa dipahami komputer tujuan.,0,sintetis_v1
+4,Informatika,Mekanisme autentikasi multifaktor meningkatkan ketahanan verifikasi identitas melalui kombinasi beberapa kategori kredensial independen.,1,sintetis_v1
+4,Informatika,"Autentikasi multifaktor memeriksa identitas dengan lebih dari satu cara, misalnya kata sandi dan kode dari ponsel.",0,sintetis_v1
+5,Informatika,Penjadwalan berbasis prioritas berpotensi menimbulkan starvation apabila proses berprioritas rendah mengalami penundaan eksekusi secara berkelanjutan.,1,sintetis_v1
+5,Informatika,"Jika komputer selalu menjalankan tugas yang lebih penting dulu, tugas dengan prioritas rendah bisa terus menunggu.",0,sintetis_v1
+6,Informatika,Arsitektur microservices mendekomposisi aplikasi monolitik menjadi layanan-layanan independen yang berkomunikasi melalui antarmuka terdefinisi.,1,sintetis_v1
+6,Informatika,Microservices membagi satu aplikasi besar menjadi layanan kecil yang dapat berkomunikasi melalui aturan yang jelas.,0,sintetis_v1
+7,Informatika,Evaluasi model klasifikasi menggunakan matriks konfusi untuk mengidentifikasi distribusi prediksi benar maupun keliru pada masing-masing kelas.,1,sintetis_v1
+7,Informatika,Matriks konfusi menunjukkan jumlah prediksi yang benar dan salah untuk setiap kategori.,0,sintetis_v1
+8,Informatika,Overfitting terjadi ketika model mengaproksimasi pola spesifik pada data pelatihan secara berlebihan sehingga kemampuan generalisasinya menurun.,1,sintetis_v1
+8,Informatika,Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kurang baik ketika menemui data baru.,0,sintetis_v1
+9,Informatika,Penerapan load balancing mendistribusikan beban komputasi kepada sejumlah instans guna mencegah konsentrasi permintaan pada satu server.,1,sintetis_v1
+9,Informatika,Load balancing membagi permintaan ke beberapa server agar satu server tidak menanggung semua pekerjaan.,0,sintetis_v1
+10,Informatika,Redundansi infrastruktur jaringan menyediakan alternatif lintasan komunikasi untuk mempertahankan kontinuitas layanan ketika koneksi primer mengalami kegagalan.,1,sintetis_v1
+10,Informatika,Jaringan dapat memakai jalur cadangan agar layanan tetap berjalan saat koneksi utama terputus.,0,sintetis_v1
+11,Informatika,Segmentasi citra mempartisi representasi piksel menjadi wilayah homogen berdasarkan karakteristik visual yang relevan.,1,sintetis_v1
+11,Informatika,Segmentasi gambar membagi piksel menjadi beberapa wilayah berdasarkan kemiripan ciri visualnya.,0,sintetis_v1
+12,Sains,Variabilitas intensitas radiasi matahari memengaruhi laju fotosintesis organisme autotrof melalui perubahan ketersediaan energi.,1,sintetis_v1
+12,Sains,Perubahan banyaknya cahaya matahari dapat memengaruhi kecepatan tumbuhan membuat makanan melalui fotosintesis.,0,sintetis_v1
+13,Sains,Difusi molekuler merupakan fenomena perpindahan partikel akibat gradien konsentrasi menuju kondisi kesetimbangan.,1,sintetis_v1
+13,Sains,Difusi terjadi saat partikel bergerak dari tempat yang lebih pekat ke tempat yang kurang pekat hingga menyebar merata.,0,sintetis_v1
+14,Sains,Kenaikan temperatur meningkatkan energi kinetik rata-rata partikel dan berpotensi mempercepat frekuensi tumbukan efektif dalam reaksi kimia.,1,sintetis_v1
+14,Sains,"Saat suhu naik, partikel bergerak lebih cepat. Tumbukan yang menghasilkan reaksi kimia bisa menjadi lebih sering.",0,sintetis_v1
+15,Sains,Dekomposisi material organik oleh mikroorganisme memfasilitasi resirkulasi unsur hara melalui siklus biogeokimia.,1,sintetis_v1
+15,Sains,Mikroorganisme menguraikan bahan organik sehingga unsur hara kembali tersedia di lingkungan.,0,sintetis_v1
+16,Sains,Akumulasi gas rumah kaca di atmosfer meningkatkan retensi radiasi inframerah dan berkontribusi terhadap perubahan temperatur global.,1,sintetis_v1
+16,Sains,"Gas rumah kaca menahan sebagian panas di atmosfer. Jika jumlahnya bertambah, suhu bumi dapat meningkat.",0,sintetis_v1
+17,Sains,Proses kondensasi merupakan transisi fase dari keadaan gas menjadi cair akibat pelepasan energi termal.,1,sintetis_v1
+17,Sains,Kondensasi terjadi ketika gas melepaskan panas dan berubah menjadi cairan.,0,sintetis_v1
+18,Sains,Tekanan hidrostatik pada fluida meningkat secara proporsional terhadap kedalaman apabila densitas dan percepatan gravitasi konstan.,1,sintetis_v1
+18,Sains,"Pada cairan dengan massa jenis dan gravitasi yang tetap, tekanan bertambah saat posisi semakin dalam.",0,sintetis_v1
+19,Sains,Resistansi listrik suatu konduktor dipengaruhi oleh dimensi geometris dan resistivitas material penyusunnya.,1,sintetis_v1
+19,Sains,Hambatan listrik sebuah penghantar bergantung pada ukuran dan jenis bahan penghantar tersebut.,0,sintetis_v1
+20,Sains,Infiltrasi air permukaan ke dalam zona tanah dipengaruhi oleh karakteristik porositas serta permeabilitas medium.,1,sintetis_v1
+20,Sains,Air masuk ke dalam tanah lebih mudah atau lebih sulit tergantung pori-pori tanah dan kemampuan tanah melewatkan air.,0,sintetis_v1
+21,Sains,Biodiversitas berkontribusi terhadap stabilitas ekosistem melalui keragaman fungsi ekologis yang dimiliki oleh berbagai spesies.,1,sintetis_v1
+21,Sains,Keberagaman makhluk hidup dapat membantu menjaga keseimbangan ekosistem karena tiap jenis memiliki peran yang berbeda.,0,sintetis_v1
+22,Pendidikan,Evaluasi formatif memberikan umpan balik berkelanjutan untuk mengidentifikasi kesenjangan kompetensi selama proses pembelajaran.,1,sintetis_v1
+22,Pendidikan,Penilaian formatif membantu guru dan siswa mengetahui apa yang belum dipahami selama proses belajar.,0,sintetis_v1
+23,Pendidikan,Penerapan diferensiasi instruksional mengakomodasi heterogenitas kesiapan peserta didik melalui modifikasi pendekatan pedagogis.,1,sintetis_v1
+23,Pendidikan,Guru menyesuaikan cara mengajar karena setiap siswa memiliki kesiapan belajar yang berbeda.,0,sintetis_v1
+24,Pendidikan,Konstruksi pengetahuan melalui pembelajaran kolaboratif bergantung pada interaksi sosial dan negosiasi pemahaman antarpeserta.,1,sintetis_v1
+24,Pendidikan,"Dalam belajar kelompok, siswa membangun pemahaman bersama dengan berdiskusi dan bertukar pendapat.",0,sintetis_v1
+25,Pendidikan,Integrasi media digital dalam proses edukasional memperluas aksesibilitas materi pembelajaran bagi peserta didik.,1,sintetis_v1
+25,Pendidikan,Media digital membuat bahan pelajaran lebih mudah diakses oleh siswa.,0,sintetis_v1
+26,Pendidikan,Metakognisi memungkinkan individu meregulasi strategi kognitif melalui pemantauan dan evaluasi terhadap proses berpikirnya sendiri.,1,sintetis_v1
+26,Pendidikan,Metakognisi membantu seseorang mengatur cara belajarnya dengan memperhatikan dan menilai cara ia berpikir.,0,sintetis_v1
+27,Pendidikan,Asesmen sumatif dilaksanakan pada terminasi unit instruksional guna mengukur ketercapaian kompetensi yang ditargetkan.,1,sintetis_v1
+27,Pendidikan,Penilaian sumatif dilakukan setelah satu bagian pelajaran selesai untuk melihat apakah siswa sudah mencapai tujuan belajar.,0,sintetis_v1
+28,Pendidikan,Internalisasi konsep ilmiah dapat difasilitasi melalui pengaitan pengetahuan abstrak dengan fenomena empiris yang kontekstual.,1,sintetis_v1
+28,Pendidikan,Siswa dapat lebih mudah memahami konsep ilmu dengan menghubungkannya dengan kejadian nyata yang mereka kenal.,0,sintetis_v1
+29,Pendidikan,Keterlibatan aktif peserta didik dalam aktivitas reflektif mendukung rekonstruksi pemahaman atas pengalaman pembelajaran.,1,sintetis_v1
+29,Pendidikan,"Saat siswa aktif memikirkan kembali pengalaman belajarnya, mereka dapat memperbaiki pemahaman mereka.",0,sintetis_v1
+30,Pendidikan,Instrumen evaluasi yang reliabel menghasilkan pengukuran dengan konsistensi relatif ketika diterapkan dalam kondisi yang sebanding.,1,sintetis_v1
+30,Pendidikan,Alat penilaian yang reliabel memberikan hasil yang relatif konsisten jika digunakan dalam keadaan yang mirip.,0,sintetis_v1
+31,Ekonomi,Inflasi merepresentasikan kecenderungan peningkatan tingkat harga umum yang berimplikasi pada penurunan daya beli riil dalam suatu perekonomian.,1,sintetis_v1
+31,Ekonomi,Inflasi terjadi ketika harga barang dan jasa secara umum naik sehingga uang yang sama bisa membeli lebih sedikit.,0,sintetis_v1
+32,Ekonomi,Elastisitas permintaan merefleksikan sensitivitas kuantitas barang yang diminta terhadap variasi tingkat harga.,1,sintetis_v1
+32,Ekonomi,Elastisitas permintaan menunjukkan seberapa besar jumlah barang yang dibeli berubah ketika harganya berubah.,0,sintetis_v1
+33,Ekonomi,Diversifikasi portofolio mengalokasikan aset pada instrumen berbeda untuk mereduksi konsentrasi eksposur risiko.,1,sintetis_v1
+33,Ekonomi,Diversifikasi membagi investasi ke beberapa jenis aset agar risiko tidak terpusat pada satu jenis saja.,0,sintetis_v1
+34,Ekonomi,Peningkatan produktivitas tenaga kerja memungkinkan ekspansi output agregat tanpa peningkatan input tenaga kerja yang proporsional.,1,sintetis_v1
+34,Ekonomi,"Jika pekerja menjadi lebih produktif, jumlah barang yang dihasilkan bisa bertambah tanpa harus menambah pekerja dalam jumlah yang sama besar.",0,sintetis_v1
+35,Ekonomi,Disparitas distribusi pendapatan dapat diidentifikasi melalui indikator ketimpangan yang membandingkan proporsi kumulatif populasi dan pendapatan.,1,sintetis_v1
+35,Ekonomi,Ketimpangan pendapatan dapat dilihat dengan membandingkan pembagian pendapatan di antara kelompok penduduk.,0,sintetis_v1
+36,Ekonomi,Biaya peluang merepresentasikan nilai alternatif terbaik yang dikorbankan ketika individu menentukan pilihan alokasi sumber daya.,1,sintetis_v1
+36,Ekonomi,Biaya peluang adalah nilai dari pilihan terbaik lain yang kita lepaskan saat mengambil suatu keputusan.,0,sintetis_v1
+37,Ekonomi,Intervensi kebijakan fiskal dapat memengaruhi permintaan agregat melalui modifikasi pengeluaran pemerintah dan penerimaan perpajakan.,1,sintetis_v1
+37,Ekonomi,Pemerintah dapat memengaruhi jumlah permintaan dalam ekonomi dengan mengubah belanja dan kebijakan pajak.,0,sintetis_v1
+38,Ekonomi,Asimetri informasi antara pelaku transaksi berpotensi menghasilkan keputusan yang tidak optimal akibat ketidakseimbangan akses terhadap data relevan.,1,sintetis_v1
+38,Ekonomi,"Jika salah satu pihak dalam transaksi memiliki informasi lebih sedikit, keputusan yang diambil bisa kurang tepat.",0,sintetis_v1
+39,Sosial,Mobilitas sosial vertikal merujuk pada pergeseran kedudukan individu atau kelompok dalam hierarki stratifikasi masyarakat.,1,sintetis_v1
+39,Sosial,Mobilitas sosial vertikal terjadi ketika posisi seseorang atau kelompok dalam tingkatan masyarakat naik atau turun.,0,sintetis_v1
+40,Sosial,Proses sosialisasi memungkinkan transmisi nilai dan norma kolektif melalui interaksi berulang dengan lingkungan sosial.,1,sintetis_v1
+40,Sosial,"Melalui sosialisasi, seseorang belajar nilai dan aturan masyarakat dari interaksi dengan orang lain.",0,sintetis_v1
+41,Sosial,Urbanisasi dapat menghasilkan tekanan terhadap kapasitas penyediaan infrastruktur publik ketika pertumbuhan populasi tidak diimbangi ekspansi layanan.,1,sintetis_v1
+41,Sosial,Perpindahan penduduk ke kota bisa membebani fasilitas umum jika jumlah penduduk naik lebih cepat daripada jumlah layanan.,0,sintetis_v1
+42,Sosial,Partisipasi masyarakat dalam deliberasi kebijakan memperluas representasi kepentingan kelompok yang terdampak oleh keputusan publik.,1,sintetis_v1
+42,Sosial,Keterlibatan warga dalam pembahasan kebijakan membantu menyuarakan kebutuhan kelompok yang akan terkena dampaknya.,0,sintetis_v1
+43,Sosial,"Modal sosial mencakup jejaring relasional, kepercayaan, serta norma resiprositas yang dapat memfasilitasi koordinasi kolektif.",1,sintetis_v1
+43,Sosial,"Modal sosial meliputi hubungan, kepercayaan, dan kebiasaan saling membantu yang memudahkan orang bekerja sama.",0,sintetis_v1
+44,Sosial,Stigmatisasi suatu kelompok dapat menghambat akses anggotanya terhadap kesempatan ekonomi maupun partisipasi dalam kehidupan sosial.,1,sintetis_v1
+44,Sosial,Pandangan buruk terhadap suatu kelompok bisa membuat anggotanya lebih sulit mendapat pekerjaan atau ikut kegiatan masyarakat.,0,sintetis_v1
+45,Sosial,Resolusi konflik melalui mediasi melibatkan fasilitasi komunikasi oleh pihak ketiga yang tidak berwenang memaksakan keputusan.,1,sintetis_v1
+45,Sosial,"Dalam mediasi, pihak ketiga membantu pihak yang berselisih berkomunikasi, tetapi tidak memaksa mereka menerima keputusan.",0,sintetis_v1
+46,Sosial,Literasi media melibatkan kemampuan mengevaluasi kredibilitas sumber dan menginterpretasikan informasi secara kritis sesuai konteksnya.,1,sintetis_v1
+46,Sosial,Literasi media adalah kemampuan menilai apakah sumber informasi dapat dipercaya dan memahami informasi dengan mempertimbangkan konteks.,0,sintetis_v1
+47,Sosial,Implementasi kebijakan publik memerlukan koordinasi antaraktor kelembagaan untuk menyelaraskan sumber daya dan mekanisme pelaksanaan kebijakan.,1,sintetis_v1
+47,Sosial,"Agar kebijakan berjalan, lembaga yang terlibat perlu bekerja sama dalam mengatur sumber daya dan cara pelaksanaannya.",0,sintetis_v1
+48,Informatika,Representasi vektor berdimensi tinggi memungkinkan pengukuran kedekatan semantik antardokumen melalui fungsi similaritas kosinus.,1,sintetis_v2
+48,Informatika,Teks dapat diubah menjadi deretan angka. Kemiripan makna dua dokumen bisa diukur dengan membandingkan arah deretan angka itu menggunakan cosine similarity.,0,sintetis_v2
+49,Informatika,Regularisasi dropout secara stokastik menonaktifkan sebagian unit tersembunyi selama optimisasi guna mereduksi ketergantungan berlebihan pada fitur tertentu.,1,sintetis_v2
+49,Informatika,Dropout mematikan sebagian unit jaringan secara acak saat latihan agar model tidak terlalu mengandalkan fitur tertentu.,0,sintetis_v2
+50,Informatika,Agregasi gradien dari beberapa microbatch mengaproksimasi pembaruan parameter pada ukuran batch efektif yang lebih besar.,1,sintetis_v2
+50,Informatika,"Dengan mengumpulkan gradien dari beberapa kelompok data kecil sebelum mengubah bobot, kita bisa meniru proses latihan dengan batch yang lebih besar.",0,sintetis_v2
+51,Informatika,Algoritma pencarian biner mempersempit interval kandidat secara iteratif pada himpunan data yang telah terurut.,1,sintetis_v2
+51,Informatika,"Pencarian biner memeriksa bagian tengah data yang terurut, lalu membuang setengah bagian yang tidak mungkin berisi jawaban.",0,sintetis_v2
+52,Informatika,Penerapan mekanisme fallback pada layanan terdistribusi mempertahankan ketersediaan fungsi esensial ketika komponen dependensi mengalami kegagalan.,1,sintetis_v2
+52,Informatika,"Jika salah satu layanan rusak, sistem dapat memakai jalur cadangan agar fungsi penting tetap berjalan.",0,sintetis_v2
+53,Informatika,Kontrol akses berbasis peran mengasosiasikan seperangkat privilese dengan tanggung jawab pengguna di dalam organisasi.,1,sintetis_v2
+53,Informatika,"Dalam kontrol akses berbasis peran, izin setiap pengguna ditentukan oleh tugas atau perannya di organisasi.",0,sintetis_v2
+54,Informatika,Strategi deduplikasi meminimalkan pemanfaatan kapasitas penyimpanan dengan mengeliminasi salinan data yang redundan.,1,sintetis_v2
+54,Informatika,Deduplikasi menghapus salinan data yang sama agar ruang penyimpanan tidak cepat penuh.,0,sintetis_v2
+55,Informatika,Indeks basis data mempercepat evaluasi kueri selektif dengan menyediakan struktur akses tambahan terhadap rekaman.,1,sintetis_v2
+55,Informatika,Indeks database membantu sistem menemukan baris yang dicari tanpa harus memeriksa seluruh tabel satu per satu.,0,sintetis_v2
+56,Informatika,Paradigma komputasi asinkron memungkinkan kelanjutan eksekusi tugas lain ketika operasi masukan keluaran belum terselesaikan.,1,sintetis_v2
+56,Informatika,"Dengan pemrograman asinkron, program dapat mengerjakan tugas lain sambil menunggu operasi masukan atau keluaran selesai.",0,sintetis_v2
+57,Informatika,Penggunaan skema autentikasi berbasis token memfasilitasi verifikasi identitas tanpa mengulangi transmisi kredensial pada setiap permintaan.,1,sintetis_v2
+57,Informatika,Token memungkinkan server memeriksa identitas pengguna tanpa meminta kata sandi setiap kali pengguna mengirim permintaan.,0,sintetis_v2
+58,Informatika,Distribusi beban berdasarkan metrik utilisasi sumber daya memerlukan observasi kondisi kapasitas server secara periodik.,1,sintetis_v2
+58,Informatika,"Untuk membagi pekerjaan berdasarkan penggunaan sumber daya, sistem perlu memeriksa kondisi setiap server secara berkala.",0,sintetis_v2
+59,Informatika,Protokol replikasi sinkron mensyaratkan konfirmasi penulisan pada replika sebelum transaksi dianggap berhasil.,1,sintetis_v2
+59,Informatika,"Dalam replikasi sinkron, transaksi baru dianggap berhasil setelah data juga tersimpan pada replika yang diperlukan.",0,sintetis_v2
+60,Informatika,Kontainerisasi mengisolasi lingkungan eksekusi melalui abstraksi sumber daya sistem operasi tanpa memerlukan instans kernel terpisah untuk setiap aplikasi.,1,sintetis_v2
+60,Informatika,Kontainer memisahkan lingkungan setiap aplikasi sambil memakai kernel sistem operasi yang sama.,0,sintetis_v2
+61,Informatika,Algoritma deteksi anomali mengidentifikasi observasi dengan deviasi signifikan terhadap distribusi perilaku referensi.,1,sintetis_v2
+61,Informatika,Deteksi anomali mencari kejadian yang sangat berbeda dari pola yang biasanya muncul.,0,sintetis_v2
+62,Informatika,Perubahan domain data pada tahap inferensi berpotensi menurunkan kemampuan generalisasi model yang dioptimalkan pada distribusi pelatihan.,1,sintetis_v2
+62,Informatika,Model bisa menjadi kurang akurat ketika data baru sangat berbeda dari data yang dipakai saat latihan.,0,sintetis_v2
+63,Informatika,Validasi silang mengestimasi performa generalisasi melalui rotasi subset pelatihan dan evaluasi yang saling eksklusif pada setiap pelipatan.,1,sintetis_v2
+63,Informatika,Validasi silang membagi data menjadi beberapa bagian. Model dilatih dan diuji berulang kali dengan bagian uji yang berbeda.,0,sintetis_v2
+64,Informatika,Penurunan dimensi melalui analisis komponen utama memproyeksikan data ke sumbu ortogonal yang menangkap variansi terbesar.,1,sintetis_v2
+64,Informatika,PCA mengubah data ke sejumlah arah baru yang mewakili sebanyak mungkin variasi penting dalam data.,0,sintetis_v2
+65,Informatika,Arsitektur berbasis peristiwa mendekopel produsen informasi dari konsumen melalui mekanisme publikasi dan penerimaan pesan.,1,sintetis_v2
+65,Informatika,Sistem berbasis peristiwa memungkinkan satu bagian mengirim pesan ketika sesuatu terjadi. Bagian lain dapat menerima dan menanganinya secara terpisah.,0,sintetis_v2
+66,Informatika,Akumulasi latensi jaringan pada komunikasi antarlayanan dapat mendominasi waktu pemrosesan transaksi yang terdiri atas banyak panggilan berurutan.,1,sintetis_v2
+66,Informatika,"Jika sebuah transaksi membutuhkan banyak panggilan layanan secara berurutan, waktu menunggu jaringan dapat menjadi bagian terbesar dari total waktu proses.",0,sintetis_v2
+67,Informatika,Implementasi pengujian regresi secara otomatis mengevaluasi konsistensi perilaku fungsional setelah modifikasi perangkat lunak.,1,sintetis_v2
+67,Informatika,Pengujian regresi otomatis memeriksa apakah fungsi yang sebelumnya bekerja masih berjalan setelah kode diubah.,0,sintetis_v2
+68,Informatika,Pemanfaatan memori virtual menyediakan ruang alamat logis melalui pemetaan halaman memori ke penyimpanan fisik.,1,sintetis_v2
+68,Informatika,"Memori virtual menyediakan alamat yang dipakai program, lalu sistem memetakan halaman tersebut ke memori atau penyimpanan yang mendukungnya.",0,sintetis_v2
+69,Informatika,Pemodelan bahasa autoregresif mengondisikan distribusi token berikutnya pada rangkaian token yang telah dihasilkan.,1,sintetis_v2
+69,Informatika,Model bahasa autoregresif memilih token berikutnya berdasarkan token yang sudah muncul sebelumnya.,0,sintetis_v2
+70,Informatika,Optimisasi kueri mengestimasi biaya eksekusi alternatif berdasarkan statistik kardinalitas dan karakteristik akses penyimpanan.,1,sintetis_v2
+70,Informatika,Database memperkirakan jumlah data dan biaya membaca penyimpanan untuk memilih cara menjalankan kueri yang lebih efisien.,0,sintetis_v2
+71,Informatika,"Pengenalan entitas bernama melakukan klasifikasi rentang token berdasarkan kategori referensial seperti individu, organisasi, dan lokasi.",1,sintetis_v2
+71,Informatika,"Pengenalan entitas bernama menandai bagian teks yang merujuk pada orang, organisasi, atau tempat.",0,sintetis_v2
+72,Sains,Peningkatan konsentrasi substrat dapat mengakibatkan saturasi aktivitas enzim ketika seluruh situs aktif telah terokupasi.,1,sintetis_v2
+72,Sains,"Ketika semua tempat aktif enzim sudah terisi, penambahan substrat tidak lagi meningkatkan laju reaksi secara berarti.",0,sintetis_v2
+73,Sains,Perpindahan kalor konduktif berlangsung melalui interaksi mikroskopis antarpartikel tanpa perpindahan massa secara makroskopis.,1,sintetis_v2
+73,Sains,"Pada konduksi, panas berpindah lewat interaksi partikel, tanpa seluruh bahan berpindah tempat.",0,sintetis_v2
+74,Sains,Perbedaan potensial listrik menginduksi pergerakan muatan pada medium konduktif ketika tersedia lintasan tertutup.,1,sintetis_v2
+74,Sains,Tegangan dapat membuat muatan listrik bergerak dalam penghantar jika ada rangkaian yang tertutup.,0,sintetis_v2
+75,Sains,Ekspansi termal material merefleksikan peningkatan jarak antarmolekul rata-rata akibat pertambahan energi kinetik.,1,sintetis_v2
+75,Sains,Banyak bahan memuai ketika dipanaskan karena jarak rata-rata antarpartikelnya bertambah.,0,sintetis_v2
+76,Sains,Percepatan gravitasi memengaruhi perubahan momentum benda jatuh bebas dengan mengabaikan gaya hambat medium.,1,sintetis_v2
+76,Sains,"Jika hambatan udara diabaikan, gravitasi mempercepat benda yang jatuh sehingga momentumnya berubah.",0,sintetis_v2
+77,Sains,Proses sedimentasi mengakumulasi partikel tersuspensi ketika kecepatan aliran tidak memadai untuk mempertahankan mobilisasinya.,1,sintetis_v2
+77,Sains,Partikel yang terbawa air dapat mengendap ketika alirannya terlalu lambat untuk terus mengangkutnya.,0,sintetis_v2
+78,Sains,Adsorpsi melibatkan akumulasi molekul pada antarmuka suatu material akibat interaksi permukaan.,1,sintetis_v2
+78,Sains,Adsorpsi terjadi ketika molekul menempel dan berkumpul di permukaan suatu bahan.,0,sintetis_v2
+79,Sains,Perubahan pH lingkungan dapat memodifikasi konformasi protein sehingga berimplikasi pada penurunan aktivitas biologisnya.,1,sintetis_v2
+79,Sains,"Perubahan tingkat keasaman dapat mengubah bentuk protein. Akibatnya, protein mungkin tidak dapat bekerja sebaik sebelumnya.",0,sintetis_v2
+80,Sains,Pembentukan bayangan pada lensa konvergen bergantung pada posisi objek relatif terhadap titik fokus optik.,1,sintetis_v2
+80,Sains,Bentuk dan letak bayangan pada lensa cembung bergantung pada jarak benda dari titik fokus lensa.,0,sintetis_v2
+81,Sains,"Siklus hidrologi mendistribusikan kembali air antarkompartemen atmosfer, permukaan daratan, dan reservoir bawah tanah.",1,sintetis_v2
+81,Sains,"Siklus air memindahkan air antara udara, permukaan tanah, dan tempat penyimpanan air di bawah tanah.",0,sintetis_v2
+82,Sains,Peristiwa interferensi destruktif terjadi melalui superposisi gelombang yang memiliki perbedaan fase tertentu sehingga amplitudo resultan berkurang.,1,sintetis_v2
+82,Sains,Interferensi destruktif terjadi ketika gelombang bertemu dalam keadaan yang membuat simpangan keduanya saling mengurangi.,0,sintetis_v2
+83,Sains,Adaptasi morfologis pada organisme merepresentasikan karakteristik struktural yang dapat mendukung keberlangsungan hidup dalam kondisi lingkungan tertentu.,1,sintetis_v2
+83,Sains,Ciri bentuk tubuh makhluk hidup dapat membantunya bertahan dalam lingkungan tertentu.,0,sintetis_v2
+84,Sains,Konservasi momentum pada sistem terisolasi mensyaratkan resultan impuls eksternal bernilai nol.,1,sintetis_v2
+84,Sains,Jumlah momentum suatu sistem tetap jika tidak ada impuls dari luar yang mengubahnya.,0,sintetis_v2
+85,Sains,Kecepatan propagasi gelombang mekanik dipengaruhi karakteristik elastisitas dan inersia medium yang dilaluinya.,1,sintetis_v2
+85,Sains,"Kecepatan gelombang mekanik bergantung pada sifat bahan yang dilalui, termasuk kelenturan serta inersianya.",0,sintetis_v2
+86,Sains,Pemantulan radiasi elektromagnetik pada permukaan ditentukan antara lain oleh sudut datang serta sifat optik material.,1,sintetis_v2
+86,Sains,Banyaknya cahaya atau gelombang elektromagnetik lain yang dipantulkan dipengaruhi oleh sudut datang dan sifat permukaan bahan.,0,sintetis_v2
+87,Sains,Eutrofikasi perairan dipicu oleh peningkatan ketersediaan nutrien yang mendorong proliferasi organisme fotosintetik.,1,sintetis_v2
+87,Sains,Perairan yang mendapat terlalu banyak unsur hara dapat mengalami pertumbuhan alga atau organisme fotosintetik secara berlebihan.,0,sintetis_v2
+88,Sains,Proses distilasi memisahkan komponen campuran berdasarkan perbedaan volatilitas melalui tahapan vaporisasi dan kondensasi.,1,sintetis_v2
+88,Sains,"Distilasi memanaskan campuran agar bagian yang lebih mudah menguap bisa dipisahkan, lalu uap itu didinginkan kembali.",0,sintetis_v2
+89,Sains,Tekanan parsial gas dalam campuran dapat direpresentasikan sebagai kontribusi masing-masing komponen terhadap tekanan total.,1,sintetis_v2
+89,Sains,Tekanan parsial adalah bagian dari tekanan total campuran gas yang berasal dari salah satu jenis gas.,0,sintetis_v2
+90,Sains,Transpirasi tumbuhan berkontribusi terhadap transportasi air dari akar melalui gradien potensial air pada sistem vaskuler.,1,sintetis_v2
+90,Sains,Penguapan air dari daun membantu menarik air dari akar melalui pembuluh tumbuhan karena adanya perbedaan potensial air.,0,sintetis_v2
+91,Sains,Peningkatan salinitas larutan mengubah gradien osmotik yang memengaruhi perpindahan air melintasi membran semipermeabel.,1,sintetis_v2
+91,Sains,Perubahan kadar garam dapat mengubah arah atau besar perpindahan air melalui membran yang hanya dapat dilalui zat tertentu.,0,sintetis_v2
+92,Sains,Fenomena induksi elektromagnetik menghasilkan gaya gerak listrik akibat perubahan fluks magnetik yang menembus suatu rangkaian.,1,sintetis_v2
+92,Sains,Perubahan medan magnet yang menembus rangkaian dapat menimbulkan tegangan listrik.,0,sintetis_v2
+93,Sains,Peningkatan frekuensi tumbukan molekul reaktan berpotensi meningkatkan laju transformasi kimia apabila tumbukan memenuhi persyaratan energi dan orientasi.,1,sintetis_v2
+93,Sains,Reaksi kimia bisa berlangsung lebih cepat jika molekul lebih sering bertabrakan dengan energi dan posisi yang tepat.,0,sintetis_v2
+94,Sains,Daya dukung ekosistem membatasi ukuran populasi yang dapat dipertahankan dalam jangka waktu tertentu oleh ketersediaan sumber daya.,1,sintetis_v2
+94,Sains,"Jumlah makhluk hidup yang dapat didukung suatu lingkungan terbatas oleh makanan, ruang, dan sumber daya lain yang tersedia.",0,sintetis_v2
+95,Sains,Pengukuran berulang memungkinkan estimasi variabilitas acak tetapi tidak secara otomatis mengeliminasi bias sistematis instrumen.,1,sintetis_v2
+95,Sains,"Mengukur berkali-kali membantu mengetahui seberapa besar hasil berubah secara acak, tetapi alat yang selalu salah ukur tetap bisa menghasilkan bias.",0,sintetis_v2
+96,Pendidikan,Pemberian umpan balik spesifik terhadap kesalahan konseptual memfasilitasi modifikasi representasi pengetahuan peserta didik.,1,sintetis_v2
+96,Pendidikan,Murid lebih mudah memperbaiki pemahamannya ketika guru menjelaskan secara khusus bagian konsep yang keliru.,0,sintetis_v2
+97,Pendidikan,Integrasi strategi retrieval practice mendorong penguatan retensi melalui rekonstruksi informasi dari memori tanpa dukungan referensi langsung.,1,sintetis_v2
+97,Pendidikan,Latihan mengingat membantu materi bertahan lebih lama. Siswa mencoba menjawab pertanyaan dari ingatan sebelum melihat catatan.,0,sintetis_v2
+98,Pendidikan,Desain kurikulum berbasis kompetensi mengonstruksi tujuan instruksional berdasarkan performa terobservasi yang diharapkan dari peserta didik.,1,sintetis_v2
+98,Pendidikan,Kurikulum berbasis kompetensi menetapkan tujuan berdasarkan kemampuan nyata yang harus dapat ditunjukkan siswa.,0,sintetis_v2
+99,Pendidikan,Strategi scaffolding menyediakan asistensi temporer yang direduksi seiring peningkatan otonomi pemecahan masalah pembelajar.,1,sintetis_v2
+99,Pendidikan,Guru awalnya memberikan bantuan saat siswa mengerjakan soal. Bantuan tersebut dikurangi ketika siswa mulai mampu menyelesaikannya sendiri.,0,sintetis_v2
+100,Pendidikan,Variasi representasi multimodal meningkatkan akses terhadap materi dengan menyajikan informasi melalui kanal verbal dan visual.,1,sintetis_v2
+100,Pendidikan,"Materi dapat lebih mudah diakses jika disampaikan lewat beberapa cara, misalnya teks, ucapan, dan gambar.",0,sintetis_v2
+101,Pendidikan,Diferensiasi instruksional menyesuaikan kompleksitas aktivitas pembelajaran terhadap heterogenitas kesiapan dan kebutuhan peserta didik.,1,sintetis_v2
+101,Pendidikan,Guru menyesuaikan tingkat kesulitan kegiatan dengan kesiapan dan kebutuhan siswa yang beragam.,0,sintetis_v2
+102,Pendidikan,Implementasi rubrik analitik memisahkan dimensi performa sehingga penilaian keterampilan dapat dilakukan berdasarkan kriteria spesifik.,1,sintetis_v2
+102,Pendidikan,"Rubrik analitik menilai beberapa bagian keterampilan secara terpisah, misalnya ketepatan isi dan kejelasan penyampaian.",0,sintetis_v2
+103,Pendidikan,Pemetaan miskonsepsi awal digunakan untuk mengidentifikasi kesenjangan antara pengetahuan prasyarat dan konsep target pembelajaran.,1,sintetis_v2
+103,Pendidikan,Guru memeriksa kesalahan pemahaman sebelum belajar untuk mengetahui apa yang perlu diperbaiki sebelum masuk ke materi baru.,0,sintetis_v2
+104,Pendidikan,Intervensi remedial dirancang berdasarkan hasil asesmen diagnostik guna mengatasi kelemahan kompetensi yang teridentifikasi.,1,sintetis_v2
+104,Pendidikan,Program perbaikan belajar dibuat setelah guru mengetahui kemampuan yang belum dikuasai siswa melalui penilaian awal.,0,sintetis_v2
+105,Pendidikan,"Pengembangan metakognisi melibatkan regulasi strategi belajar melalui perencanaan, pemantauan, dan evaluasi proses kognitif individu.",1,sintetis_v2
+105,Pendidikan,"Metakognisi membantu seseorang mengatur cara belajarnya dengan membuat rencana, memeriksa pemahaman, dan menilai hasil belajar.",0,sintetis_v2
+106,Pendidikan,Penerapan penilaian sejawat memberikan kesempatan kepada pembelajar untuk mengevaluasi kualitas artefak akademik berdasarkan indikator yang disepakati.,1,sintetis_v2
+106,Pendidikan,"Dalam penilaian teman sebaya, siswa menilai hasil pekerjaan satu sama lain dengan memakai kriteria yang sudah disepakati.",0,sintetis_v2
+107,Pendidikan,Distribusi sesi pembelajaran lintas waktu dapat meningkatkan retensi jangka panjang dibandingkan praktik belajar yang terkonsentrasi pada satu sesi.,1,sintetis_v2
+107,Pendidikan,Belajar dalam beberapa sesi yang berjeda dapat membantu materi diingat lebih lama dibandingkan belajar sekaligus dalam satu sesi.,0,sintetis_v2
+108,Pendidikan,Penyusunan indikator pencapaian yang operasional memungkinkan pengukuran ketercapaian tujuan secara lebih konsisten.,1,sintetis_v2
+108,Pendidikan,Indikator yang jelas dan dapat diamati membantu guru menilai apakah tujuan pelajaran sudah tercapai.,0,sintetis_v2
+109,Pendidikan,Lingkungan pembelajaran kooperatif mengorganisasikan interdependensi positif melalui tujuan bersama dan akuntabilitas individual.,1,sintetis_v2
+109,Pendidikan,"Dalam belajar kooperatif, siswa bekerja bersama untuk mencapai tujuan kelompok, tetapi setiap orang tetap bertanggung jawab atas tugasnya.",0,sintetis_v2
+110,Pendidikan,Penggunaan contoh berpasangan memfasilitasi abstraksi prinsip umum dengan mengontraskan karakteristik relevan dan tidak relevan.,1,sintetis_v2
+110,Pendidikan,Beberapa contoh yang dibandingkan dapat membantu siswa melihat aturan umum dan membedakan ciri penting dari ciri yang tidak penting.,0,sintetis_v2
+111,Pendidikan,Evaluasi formatif menghasilkan informasi yang dimanfaatkan untuk penyesuaian pembelajaran sebelum penyelesaian periode instruksional.,1,sintetis_v2
+111,Pendidikan,Penilaian formatif memberi informasi selama kegiatan belajar agar guru dan siswa dapat memperbaiki proses sebelum pelajaran selesai.,0,sintetis_v2
+112,Pendidikan,"Pengukuran literasi informasi mencakup kemampuan mengevaluasi kredibilitas sumber, relevansi bukti, dan kesesuaian penggunaan informasi.",1,sintetis_v2
+112,Pendidikan,"Literasi informasi mencakup kemampuan memeriksa apakah sumber dapat dipercaya, apakah buktinya sesuai, dan apakah informasi dipakai dengan tepat.",0,sintetis_v2
+113,Pendidikan,Validitas isi instrumen ditentukan melalui kesesuaian representasi butir terhadap cakupan kompetensi yang hendak diukur.,1,sintetis_v2
+113,Pendidikan,Validitas isi memeriksa apakah soal dalam alat penilaian sudah mewakili kemampuan yang ingin diukur.,0,sintetis_v2
+114,Pendidikan,Penguatan motivasi intrinsik dapat difasilitasi melalui pemberian pilihan bermakna serta pengalaman kompetensi yang relevan.,1,sintetis_v2
+114,Pendidikan,Siswa bisa lebih terdorong belajar dari keinginan sendiri ketika mendapatkan pilihan yang bermakna dan kesempatan merasakan kemajuan.,0,sintetis_v2
+115,Pendidikan,Proses transfer pembelajaran terlihat ketika pengetahuan yang diperoleh dapat diaplikasikan pada situasi dengan karakteristik berbeda.,1,sintetis_v2
+115,Pendidikan,Transfer belajar terjadi saat seseorang mampu memakai pengetahuan yang sudah dipelajari untuk menghadapi situasi baru.,0,sintetis_v2
+116,Ekonomi,Peningkatan biaya marginal dapat memengaruhi keputusan optimal perusahaan mengenai volume produksi tambahan.,1,sintetis_v2
+116,Ekonomi,Perusahaan mempertimbangkan tambahan biaya untuk membuat satu barang lagi ketika menentukan jumlah barang yang akan diproduksi.,0,sintetis_v2
+117,Ekonomi,Asimetri informasi antara pihak dalam transaksi menyebabkan distribusi pengetahuan mengenai kualitas produk menjadi tidak merata.,1,sintetis_v2
+117,Ekonomi,Asimetri informasi terjadi ketika salah satu pihak dalam transaksi mengetahui lebih banyak tentang kualitas barang daripada pihak lain.,0,sintetis_v2
+118,Ekonomi,Diversifikasi portofolio mereduksi konsentrasi eksposur terhadap risiko spesifik suatu aset melalui alokasi investasi pada berbagai instrumen.,1,sintetis_v2
+118,Ekonomi,Membagi investasi ke beberapa jenis aset dapat mengurangi ketergantungan pada risiko satu aset tertentu.,0,sintetis_v2
+119,Ekonomi,Fluktuasi nilai tukar memodifikasi biaya relatif barang impor yang dinyatakan dalam satuan mata uang domestik.,1,sintetis_v2
+119,Ekonomi,Perubahan kurs dapat membuat harga barang impor dalam rupiah menjadi lebih mahal atau lebih murah.,0,sintetis_v2
+120,Ekonomi,Eksternalitas negatif terjadi ketika aktivitas ekonomi menimbulkan biaya sosial yang tidak sepenuhnya tercermin dalam harga transaksi.,1,sintetis_v2
+120,Ekonomi,"Eksternalitas negatif muncul ketika kegiatan ekonomi menimbulkan kerugian bagi pihak lain, tetapi kerugian itu tidak sepenuhnya masuk ke harga barang.",0,sintetis_v2
+121,Ekonomi,Elastisitas harga permintaan mengukur respons proporsional kuantitas yang diminta terhadap perubahan harga dengan asumsi faktor lain konstan.,1,sintetis_v2
+121,Ekonomi,"Elastisitas harga menunjukkan seberapa besar jumlah barang yang dibeli berubah ketika harga berubah, dengan faktor lain dianggap tetap.",0,sintetis_v2
+122,Ekonomi,Kendala anggaran membatasi kombinasi konsumsi yang dapat direalisasikan berdasarkan pendapatan dan tingkat harga komoditas.,1,sintetis_v2
+122,Ekonomi,Pendapatan dan harga barang menentukan kombinasi barang yang mampu dibeli seseorang.,0,sintetis_v2
+123,Ekonomi,Biaya peluang merepresentasikan nilai alternatif terbaik yang dikorbankan dalam pemilihan suatu tindakan ekonomi.,1,sintetis_v2
+123,Ekonomi,Biaya peluang adalah nilai pilihan terbaik yang dilepaskan ketika kita memilih kegiatan lain.,0,sintetis_v2
+124,Ekonomi,Ekspektasi inflasi dapat memengaruhi perilaku penetapan harga dan negosiasi kompensasi nominal pada periode selanjutnya.,1,sintetis_v2
+124,Ekonomi,Perkiraan bahwa harga akan naik dapat memengaruhi cara perusahaan menetapkan harga dan pekerja membicarakan kenaikan upah.,0,sintetis_v2
+125,Ekonomi,Penawaran tenaga kerja dipengaruhi oleh pertimbangan alokasi waktu antara aktivitas produktif berbayar dan penggunaan waktu nonkerja.,1,sintetis_v2
+125,Ekonomi,Jumlah waktu yang seseorang pilih untuk bekerja dipengaruhi oleh pertimbangan antara memperoleh penghasilan dan memakai waktu untuk kegiatan lain.,0,sintetis_v2
+126,Ekonomi,Produktivitas tenaga kerja diestimasi melalui rasio output yang dihasilkan terhadap unit input kerja yang digunakan.,1,sintetis_v2
+126,Ekonomi,Produktivitas kerja dapat dihitung dengan membandingkan hasil produksi dengan jumlah tenaga atau jam kerja yang digunakan.,0,sintetis_v2
+127,Ekonomi,Integrasi vertikal mengonsolidasikan tahapan produksi dan distribusi ke dalam pengendalian organisasi yang sama.,1,sintetis_v2
+127,Ekonomi,"Dalam integrasi vertikal, satu perusahaan mengendalikan beberapa tahap kegiatan, seperti produksi bahan dan penyaluran produk.",0,sintetis_v2
+128,Ekonomi,Friksi transaksi berupa biaya pencarian informasi berpotensi menghambat pertukaran meskipun terdapat manfaat potensial bagi kedua pihak.,1,sintetis_v2
+128,Ekonomi,Pertukaran yang menguntungkan kedua pihak bisa tidak terjadi jika menemukan informasi tentang transaksi membutuhkan biaya atau usaha yang terlalu besar.,0,sintetis_v2
+129,Ekonomi,Ketersediaan barang substitusi memungkinkan konsumen mengalihkan preferensi pembelian ketika harga komoditas tertentu meningkat.,1,sintetis_v2
+129,Ekonomi,Konsumen dapat beralih ke barang pengganti ketika harga barang yang biasa dibeli naik.,0,sintetis_v2
+130,Ekonomi,Indeks harga konsumen mengagregasi perubahan harga sekeranjang barang dan jasa dengan pembobotan berdasarkan pola konsumsi tertentu.,1,sintetis_v2
+130,Ekonomi,Indeks harga konsumen mengukur perubahan harga beberapa barang dan jasa dengan mempertimbangkan seberapa besar masing-masing digunakan oleh konsumen.,0,sintetis_v2
+131,Ekonomi,Keuntungan skala produksi tercermin dalam penurunan biaya rata-rata jangka panjang ketika kapasitas produksi meningkat.,1,sintetis_v2
+131,Ekonomi,Keuntungan skala terjadi jika biaya rata-rata membuat satu barang turun ketika perusahaan meningkatkan ukuran produksi.,0,sintetis_v2
+132,Ekonomi,Kebijakan subsidi mengubah insentif ekonomi dengan menurunkan biaya efektif yang ditanggung pihak penerima bantuan.,1,sintetis_v2
+132,Ekonomi,"Subsidi menurunkan biaya yang harus ditanggung penerima, sehingga dapat mengubah keputusan ekonominya.",0,sintetis_v2
+133,Ekonomi,Pendapatan riil menyesuaikan besaran pendapatan nominal terhadap perubahan tingkat harga guna merefleksikan daya beli.,1,sintetis_v2
+133,Ekonomi,Pendapatan riil menunjukkan daya beli penghasilan setelah memperhitungkan perubahan harga barang dan jasa.,0,sintetis_v2
+134,Ekonomi,Pengendalian inventaris mempertimbangkan trade-off antara biaya penyimpanan dan risiko ketidaktersediaan barang.,1,sintetis_v2
+134,Ekonomi,"Saat mengatur stok, perusahaan harus mempertimbangkan biaya menyimpan barang dan kemungkinan barang habis ketika dibutuhkan.",0,sintetis_v2
+135,Ekonomi,Indikator tingkat partisipasi angkatan kerja menghitung proporsi penduduk usia kerja yang aktif dalam pasar tenaga kerja.,1,sintetis_v2
+135,Ekonomi,Tingkat partisipasi angkatan kerja menunjukkan bagian penduduk usia kerja yang bekerja atau sedang mencari pekerjaan.,0,sintetis_v2
+136,Sosial,Internalisasi norma sosial berlangsung melalui interaksi berulang yang mengintegrasikan ekspektasi kolektif ke dalam orientasi perilaku individu.,1,sintetis_v2
+136,Sosial,Seseorang belajar aturan dan kebiasaan masyarakat melalui interaksi berulang sampai aturan itu menjadi bagian dari cara ia bertindak.,0,sintetis_v2
+137,Sosial,Segmentasi audiens memfasilitasi penyusunan strategi komunikasi berdasarkan heterogenitas kebutuhan dan karakteristik kelompok penerima pesan.,1,sintetis_v2
+137,Sosial,Komunikasi dapat disesuaikan dengan membagi kelompok penerima pesan berdasarkan kebutuhan dan ciri mereka.,0,sintetis_v2
+138,Sosial,Mobilitas sosial antargenerasi merefleksikan perubahan posisi sosial individu relatif terhadap posisi sosial keluarga asalnya.,1,sintetis_v2
+138,Sosial,Mobilitas sosial antargenerasi melihat apakah kedudukan sosial seseorang berbeda dari kedudukan orang tua atau keluarganya.,0,sintetis_v2
+139,Sosial,Proses urbanisasi menggeser distribusi demografis melalui peningkatan proporsi penduduk yang bermukim di wilayah perkotaan.,1,sintetis_v2
+139,Sosial,Urbanisasi terjadi ketika bagian penduduk yang tinggal di kota meningkat.,0,sintetis_v2
+140,Sosial,"Modal sosial termanifestasi melalui jejaring relasional, norma resiprositas, dan kepercayaan yang mendukung tindakan kolektif.",1,sintetis_v2
+140,Sosial,"Modal sosial berupa hubungan antarmanusia, kebiasaan saling membantu, dan rasa percaya yang mendukung kerja sama.",0,sintetis_v2
+141,Sosial,Fragmentasi kelembagaan dapat mempersulit harmonisasi kebijakan ketika yurisdiksi antarlembaga mengalami tumpang tindih.,1,sintetis_v2
+141,Sosial,Aturan sulit diselaraskan ketika tanggung jawab beberapa lembaga saling tumpang tindih.,0,sintetis_v2
+142,Sosial,Partisipasi warga dalam deliberasi publik berkontribusi terhadap artikulasi kepentingan yang beragam dalam formulasi kebijakan.,1,sintetis_v2
+142,Sosial,"Ketika warga ikut membahas kebijakan, berbagai kebutuhan dan kepentingan dapat disampaikan kepada pembuat keputusan.",0,sintetis_v2
+143,Sosial,Observasi partisipatif memungkinkan peneliti memperoleh pemahaman kontekstual dengan terlibat dalam aktivitas sosial kelompok yang diteliti.,1,sintetis_v2
+143,Sosial,"Dalam observasi partisipatif, peneliti ikut berada dalam kegiatan kelompok untuk memahami perilaku dan situasi mereka.",0,sintetis_v2
+144,Sosial,Sampling purposif menentukan partisipan berdasarkan relevansi karakteristik terhadap tujuan analitis suatu penelitian.,1,sintetis_v2
+144,Sosial,Sampling purposif memilih peserta penelitian yang memiliki ciri sesuai dengan tujuan penelitian.,0,sintetis_v2
+145,Sosial,Triangulasi sumber dilakukan dengan mengonfrontasikan informasi dari beberapa informan untuk mengidentifikasi konsistensi dan perbedaan temuan.,1,sintetis_v2
+145,Sosial,Triangulasi sumber membandingkan informasi dari beberapa narasumber untuk mengetahui bagian yang sesuai atau berbeda.,0,sintetis_v2
+146,Sosial,Operasionalisasi konsep mengonversi konstruk abstrak menjadi indikator empiris yang dapat diamati atau diukur.,1,sintetis_v2
+146,Sosial,Operasionalisasi menjelaskan cara mengukur konsep yang abstrak melalui tanda atau indikator yang bisa diamati.,0,sintetis_v2
+147,Sosial,Bias konfirmasi dapat memengaruhi interpretasi informasi ketika individu secara selektif memprioritaskan bukti yang koheren dengan keyakinan sebelumnya.,1,sintetis_v2
+147,Sosial,Bias konfirmasi terjadi ketika seseorang lebih memperhatikan bukti yang sesuai dengan keyakinannya dan kurang memperhatikan bukti yang bertentangan.,0,sintetis_v2
+148,Sosial,Polarisasi opini mengindikasikan penguatan perbedaan posisi antarkelompok dalam spektrum pandangan mengenai isu tertentu.,1,sintetis_v2
+148,Sosial,Polarisasi opini berarti pandangan kelompok tentang suatu isu menjadi semakin berbeda satu sama lain.,0,sintetis_v2
+149,Sosial,Framing media menonjolkan aspek selektif suatu peristiwa sehingga berpotensi memengaruhi cara audiens menginterpretasikan informasi.,1,sintetis_v2
+149,Sosial,Media dapat memberi perhatian lebih pada bagian tertentu dari suatu peristiwa. Hal ini bisa memengaruhi cara pembaca memahaminya.,0,sintetis_v2
+150,Sosial,Akuntabilitas publik mensyaratkan mekanisme pertanggungjawaban yang memungkinkan evaluasi tindakan institusi oleh pemangku kepentingan.,1,sintetis_v2
+150,Sosial,Akuntabilitas publik berarti lembaga memiliki cara untuk menjelaskan tindakannya dan memungkinkan pihak terkait menilai tanggung jawabnya.,0,sintetis_v2
+151,Sosial,Delegasi otoritas memungkinkan redistribusi kewenangan pengambilan keputusan ke tingkat organisasi yang lebih dekat dengan pelaksanaan tugas.,1,sintetis_v2
+151,Sosial,Delegasi memberikan wewenang kepada orang atau bagian yang lebih dekat dengan pekerjaan agar mereka dapat mengambil keputusan tertentu.,0,sintetis_v2
+152,Sosial,Komunikasi risiko bertujuan menyampaikan informasi mengenai potensi dampak dan ketidakpastian kepada kelompok yang berkepentingan.,1,sintetis_v2
+152,Sosial,Komunikasi risiko menjelaskan kemungkinan dampak suatu kejadian serta hal-hal yang belum diketahui kepada orang yang berkepentingan.,0,sintetis_v2
+153,Sosial,Mediasi konflik memfasilitasi negosiasi antara pihak yang berselisih melalui keterlibatan pihak ketiga yang membantu proses komunikasi.,1,sintetis_v2
+153,Sosial,"Dalam mediasi, pihak ketiga membantu pihak yang sedang berselisih berkomunikasi dan mencari kesepakatan.",0,sintetis_v2
+154,Sosial,Analisis tematik mengorganisasikan data kualitatif melalui identifikasi pola makna yang berulang dalam korpus penelitian.,1,sintetis_v2
+154,Sosial,"Analisis tematik mencari pola makna yang berulang dalam data kualitatif, lalu mengelompokkannya menjadi tema.",0,sintetis_v2
+155,Sosial,Anonimisasi data meminimalkan kemungkinan identifikasi individu melalui penghapusan atau modifikasi atribut identitas dan atribut berkaitan.,1,sintetis_v2
+155,Sosial,Anonimisasi menghapus atau mengubah informasi yang dapat dipakai untuk mengenali seseorang sehingga risiko identifikasi berkurang.,0,sintetis_v2
+156,Sosial,Diseminasi hasil penelitian memerlukan penyesuaian bahasa dan medium komunikasi terhadap karakteristik kelompok sasaran.,1,sintetis_v2
+156,Sosial,Hasil penelitian lebih mudah diterima jika bahasa dan cara penyampaiannya disesuaikan dengan orang yang menjadi sasaran.,0,sintetis_v2
+157,Sosial,Resiliensi komunitas merepresentasikan kapasitas kolektif untuk beradaptasi serta memulihkan fungsi sosial setelah mengalami gangguan.,1,sintetis_v2
+157,Sosial,Resiliensi komunitas adalah kemampuan masyarakat untuk menyesuaikan diri dan memulihkan kegiatan bersama setelah terjadi gangguan.,0,sintetis_v2
+158,Sosial,Kesenjangan digital mencakup diferensiasi akses serta kompetensi penggunaan teknologi informasi antarsegmen populasi.,1,sintetis_v2
+158,Sosial,Kesenjangan digital terjadi ketika kelompok masyarakat memiliki akses internet atau kemampuan memakai teknologi yang berbeda.,0,sintetis_v2
+159,Sosial,Evaluasi program berbasis indikator mengaitkan capaian terukur dengan sasaran intervensi untuk menilai tingkat keberhasilan implementasi.,1,sintetis_v2
+159,Sosial,Evaluasi program membandingkan hasil yang dapat diukur dengan tujuan awal untuk mengetahui seberapa baik program berjalan.,0,sintetis_v2
