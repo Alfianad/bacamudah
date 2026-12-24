@@ -319,3 +319,123 @@ pair_id,domain,teks,label,asal
 158,Sosial,Kesenjangan digital terjadi ketika kelompok masyarakat memiliki akses internet atau kemampuan memakai teknologi yang berbeda.,0,sintetis_v2
 159,Sosial,Evaluasi program berbasis indikator mengaitkan capaian terukur dengan sasaran intervensi untuk menilai tingkat keberhasilan implementasi.,1,sintetis_v2
 159,Sosial,Evaluasi program membandingkan hasil yang dapat diukur dengan tujuan awal untuk mengetahui seberapa baik program berjalan.,0,sintetis_v2
+160,Linguistik,Polisemi merepresentasikan kondisi ketika satu bentuk leksikal mengandung beberapa makna yang masih memiliki keterkaitan semantis.,1,sintetis_v4_kurasi
+160,Linguistik,Polisemi terjadi ketika satu kata memiliki beberapa makna yang masih saling berkaitan.,0,sintetis_v4_kurasi
+161,Linguistik,"Disambiguasi makna memerlukan identifikasi konteks penggunaan suatu satuan bahasa, terutama apabila bentuk katanya identik.",1,sintetis_v4_kurasi
+161,Linguistik,"Untuk mengetahui makna yang dimaksud, kita perlu melihat konteks penggunaan kata, terutama jika bentuk katanya sama.",0,sintetis_v4_kurasi
+162,Linguistik,Parafrasa mempertahankan proposisi dasar suatu pernyataan meskipun realisasi sintaksis dan pemilihan leksikal mengalami perubahan.,1,sintetis_v4_kurasi
+162,Linguistik,Parafrasa menyampaikan gagasan utama yang sama. Susunan kalimat dan pilihan katanya boleh berubah.,0,sintetis_v4_kurasi
+163,Linguistik,Ekuivalensi semantis tidak selalu mensyaratkan korespondensi leksikal yang identik antara teks sumber dan teks sasaran.,1,sintetis_v4_kurasi
+163,Linguistik,Dua teks bisa memiliki makna yang sama meskipun tidak memakai kata-kata yang sama.,0,sintetis_v4_kurasi
+164,Linguistik,Penghilangan unsur kohesi dalam wacana dapat mengaburkan relasi antarkalimat sehingga interpretasi pembaca menjadi tidak konsisten.,1,sintetis_v4_kurasi
+164,Linguistik,"Jika kata penghubung dan penanda hubungan dalam teks dihilangkan, hubungan antarkalimat bisa menjadi kurang jelas. Akibatnya, pembaca dapat menafsirkan teks dengan cara yang berbeda-beda.",0,sintetis_v4_kurasi
+165,Linguistik,Pemecahan struktur sintaksis kompleks menjadi beberapa unit kalimat tidak serta-merta mengubah hubungan kausal yang dinyatakan sumber.,1,sintetis_v4_kurasi
+165,Linguistik,Memecah kalimat rumit menjadi beberapa kalimat pendek tidak selalu mengubah hubungan sebab dan akibat dalam teks asli.,0,sintetis_v4_kurasi
+166,Linguistik,Penambahan penjelasan terhadap istilah teknis dimaksudkan untuk memperjelas konsep tanpa mengintroduksi informasi yang tidak terdapat dalam sumber.,1,sintetis_v4_kurasi
+166,Linguistik,Istilah teknis dapat diberi penjelasan agar konsepnya lebih mudah dipahami. Penjelasan itu tidak boleh menambahkan informasi yang tidak ada dalam teks asli.,0,sintetis_v4_kurasi
+167,Linguistik,Pemilihan diksi yang kurang familier berpotensi meningkatkan beban kognitif pembaca walaupun panjang kalimat relatif terbatas.,1,sintetis_v4_kurasi
+167,Linguistik,"Kata yang jarang dikenal bisa membuat pembaca perlu berpikir lebih keras, meskipun kalimatnya pendek.",0,sintetis_v4_kurasi
+168,Linguistik,Pergeseran cakupan negasi dapat menimbulkan perubahan substansial pada makna proposisi setelah proses penulisan ulang.,1,sintetis_v4_kurasi
+168,Linguistik,"Jika bagian kalimat yang disangkal berubah, makna kalimat bisa ikut berubah secara besar saat teks ditulis ulang.",0,sintetis_v4_kurasi
+169,Linguistik,Penggunaan anafora memerlukan rujukan yang dapat diidentifikasi oleh pembaca berdasarkan informasi pada segmen wacana sebelumnya.,1,sintetis_v4_kurasi
+169,Linguistik,Anafora menggunakan kata yang merujuk pada informasi sebelumnya. Pembaca perlu bisa mengetahui hal yang dirujuk.,0,sintetis_v4_kurasi
+170,Informatika,Implementasi mekanisme validasi masukan bertujuan meminimalkan kemungkinan terjadinya pemrosesan data yang tidak memenuhi format yang dipersyaratkan.,1,sintetis_v4_kurasi
+170,Informatika,Validasi masukan memeriksa data yang diterima. Tujuannya adalah mengurangi kemungkinan sistem memproses data yang formatnya tidak sesuai.,0,sintetis_v4_kurasi
+171,Informatika,"Apabila konektivitas jaringan terputus, sinkronisasi otomatis tidak dapat menjamin konsistensi data antarpiranti.",1,sintetis_v4_kurasi
+171,Informatika,"Jika jaringan terputus, sinkronisasi otomatis tidak bisa menjamin bahwa data pada setiap perangkat tetap sama.",0,sintetis_v4_kurasi
+172,Informatika,Algoritma pencarian mengurangi ruang eksplorasi kandidat dengan memanfaatkan informasi yang diperoleh dari iterasi sebelumnya.,1,sintetis_v4_kurasi
+172,Informatika,Algoritma pencarian memakai informasi dari langkah sebelumnya untuk mengurangi jumlah pilihan yang perlu diperiksa.,0,sintetis_v4_kurasi
+173,Informatika,Pendistribusian beban komputasi tidak selalu meningkatkan throughput karena proses koordinasi antarserver juga membutuhkan sumber daya.,1,sintetis_v4_kurasi
+173,Informatika,Membagi pekerjaan ke beberapa server tidak selalu meningkatkan jumlah data yang dapat diproses dalam satuan waktu atau throughput. Server juga membutuhkan sumber daya untuk saling berkoordinasi.,0,sintetis_v4_kurasi
+174,Informatika,"Apabila proporsi kesalahan prediksi mencapai 20%, model perlu dievaluasi sebelum diterapkan pada lingkungan produksi.",1,sintetis_v4_kurasi
+174,Informatika,"Jika 20% prediksi salah, model perlu diperiksa sebelum digunakan dalam sistem produksi.",0,sintetis_v4_kurasi
+175,Informatika,Mekanisme autentikasi berbasis OTP memerlukan verifikasi kode yang hanya dapat digunakan sekali untuk suatu proses autentikasi.,1,sintetis_v4_kurasi
+175,Informatika,Autentikasi OTP memeriksa kode untuk memastikan identitas. Kode ini hanya dapat digunakan sekali dalam satu proses autentikasi.,0,sintetis_v4_kurasi
+176,Informatika,Penggunaan abstraksi memungkinkan pengembang mengakses suatu fungsi tanpa memahami keseluruhan mekanisme implementasinya.,1,sintetis_v4_kurasi
+176,Informatika,Abstraksi memungkinkan pengembang memakai suatu fungsi tanpa harus memahami semua cara kerja di baliknya.,0,sintetis_v4_kurasi
+177,Informatika,Proses optimasi tidak menjamin bahwa setiap konfigurasi akan menghasilkan latensi minimum pada seluruh variasi beban kerja.,1,sintetis_v4_kurasi
+177,Informatika,Optimasi tidak menjamin setiap pengaturan akan menghasilkan waktu tunggu paling rendah untuk semua jenis beban kerja.,0,sintetis_v4_kurasi
+178,Informatika,Penyimpanan salinan cadangan secara periodik mengurangi risiko kehilangan data apabila media penyimpanan utama mengalami kegagalan.,1,sintetis_v4_kurasi
+178,Informatika,Menyimpan salinan cadangan secara berkala mengurangi risiko kehilangan data jika tempat penyimpanan utama rusak.,0,sintetis_v4_kurasi
+179,Informatika,"Model AI menghasilkan representasi numerik berdasarkan pola yang dipelajari selama proses pelatihan, bukan semata-mata berdasarkan aturan eksplisit.",1,sintetis_v4_kurasi
+179,Informatika,Model AI mengubah informasi menjadi angka berdasarkan pola yang dipelajari saat training. Model tidak hanya mengikuti aturan yang ditulis secara langsung.,0,sintetis_v4_kurasi
+180,Sains,Peningkatan temperatur memperbesar energi kinetik rata-rata partikel sehingga frekuensi interaksi antarmolekul dapat mengalami peningkatan.,1,sintetis_v4_kurasi
+180,Sains,"Saat suhu naik, rata-rata energi gerak partikel meningkat. Akibatnya, molekul bisa lebih sering berinteraksi.",0,sintetis_v4_kurasi
+181,Sains,Hipotesis ilmiah harus memungkinkan terjadinya falsifikasi melalui observasi yang bertentangan dengan prediksi yang dihasilkan.,1,sintetis_v4_kurasi
+181,Sains,"Hipotesis ilmiah harus bisa diuji. Jika hasil pengamatan berlawanan dengan prediksinya, hipotesis tersebut bisa terbukti salah.",0,sintetis_v4_kurasi
+182,Sains,Perubahan konsentrasi larutan dari 2 mol per liter menjadi 4 mol per liter merepresentasikan peningkatan dua kali lipat.,1,sintetis_v4_kurasi
+182,Sains,"Konsentrasi larutan menjadi dua kali lebih besar, yaitu dari 2 mol per liter menjadi 4 mol per liter.",0,sintetis_v4_kurasi
+183,Sains,Ketiadaan bukti statistik yang signifikan tidak dapat diinterpretasikan sebagai konfirmasi bahwa efek yang diteliti sama sekali tidak ada.,1,sintetis_v4_kurasi
+183,Sains,Hasil yang tidak signifikan secara statistik tidak membuktikan bahwa efek yang diteliti sama sekali tidak ada.,0,sintetis_v4_kurasi
+184,Sains,Variabel pengganggu dapat memengaruhi hubungan yang teramati antara variabel perlakuan dan variabel hasil penelitian.,1,sintetis_v4_kurasi
+184,Sains,Faktor lain yang disebut variabel pengganggu bisa memengaruhi hubungan antara perlakuan dan hasil yang diamati dalam penelitian.,0,sintetis_v4_kurasi
+185,Sains,Peningkatan luas permukaan kontak dapat mempercepat proses perpindahan panas apabila kondisi lain dipertahankan konstan.,1,sintetis_v4_kurasi
+185,Sains,"Jika kondisi lain tetap sama, permukaan yang lebih luas dan saling bersentuhan bisa membuat panas berpindah lebih cepat.",0,sintetis_v4_kurasi
+186,Sains,Replikasi eksperimen dimaksudkan untuk menguji konsistensi temuan melalui pelaksanaan kembali prosedur yang sebanding.,1,sintetis_v4_kurasi
+186,Sains,Replikasi eksperimen berarti melakukan percobaan lagi dengan prosedur yang sebanding. Tujuannya adalah memeriksa apakah hasilnya konsisten.,0,sintetis_v4_kurasi
+187,Sains,Perbedaan ketelitian alat pengukuran berpotensi menghasilkan variasi hasil meskipun besaran fisik yang diamati tidak mengalami perubahan.,1,sintetis_v4_kurasi
+187,Sains,"Alat ukur dengan ketelitian berbeda bisa memberi hasil yang berbeda, meskipun besaran fisik yang diukur tidak berubah.",0,sintetis_v4_kurasi
+188,Sains,Penggunaan sampel dengan ukuran terbatas meningkatkan ketidakpastian estimasi parameter populasi.,1,sintetis_v4_kurasi
+188,Sains,"Jika jumlah sampel sedikit, perkiraan nilai yang mewakili populasi menjadi kurang pasti.",0,sintetis_v4_kurasi
+189,Sains,"Penurunan intensitas cahaya dapat membatasi laju fotosintesis, tetapi dampaknya bergantung pada kondisi lingkungan lainnya.",1,sintetis_v4_kurasi
+189,Sains,"Jika cahaya berkurang, proses fotosintesis bisa melambat. Namun, dampaknya juga bergantung pada kondisi lingkungan lain.",0,sintetis_v4_kurasi
+190,Pendidikan,Implementasi pembelajaran kolaboratif memungkinkan peserta didik mengonstruksi pemahaman melalui pertukaran perspektif selama penyelesaian tugas kelompok.,1,sintetis_v4_kurasi
+190,Pendidikan,"Dalam pembelajaran bersama, peserta didik dapat membangun pemahaman dengan saling bertukar sudut pandang saat mengerjakan tugas kelompok.",0,sintetis_v4_kurasi
+191,Pendidikan,Penilaian formatif berorientasi pada identifikasi kesulitan belajar sebelum penyelesaian keseluruhan rangkaian pembelajaran.,1,sintetis_v4_kurasi
+191,Pendidikan,Penilaian formatif membantu guru mengetahui kesulitan belajar sebelum seluruh kegiatan pembelajaran selesai.,0,sintetis_v4_kurasi
+192,Pendidikan,Penyediaan umpan balik yang bersifat spesifik memfasilitasi identifikasi aspek pekerjaan yang memerlukan perbaikan.,1,sintetis_v4_kurasi
+192,Pendidikan,Umpan balik yang jelas dan terperinci membantu seseorang mengetahui bagian pekerjaannya yang perlu diperbaiki.,0,sintetis_v4_kurasi
+193,Pendidikan,Diferensiasi instruksi tidak mengharuskan seluruh siswa mencapai tujuan pembelajaran melalui strategi yang identik.,1,sintetis_v4_kurasi
+193,Pendidikan,"Dalam pembelajaran berdiferensiasi, siswa tidak harus memakai cara belajar yang sama untuk mencapai tujuan pembelajaran.",0,sintetis_v4_kurasi
+194,Pendidikan,Pemberian aktivitas reflektif memungkinkan siswa meninjau kembali strategi penyelesaian masalah yang sebelumnya telah diterapkan.,1,sintetis_v4_kurasi
+194,Pendidikan,Kegiatan refleksi membantu siswa memeriksa kembali cara yang sebelumnya mereka gunakan untuk menyelesaikan masalah.,0,sintetis_v4_kurasi
+195,Pendidikan,"Hasil evaluasi menunjukkan bahwa 75% peserta menyelesaikan tugas sesuai kriteria, sedangkan sebagian peserta lainnya belum mencapai standar.",1,sintetis_v4_kurasi
+195,Pendidikan,Hasil penilaian menunjukkan bahwa 75% peserta menyelesaikan tugas sesuai kriteria. Sebagian peserta lain belum mencapai standar.,0,sintetis_v4_kurasi
+196,Pendidikan,Integrasi media visual dapat membantu representasi konsep abstrak apabila ilustrasi disusun sesuai karakteristik materi.,1,sintetis_v4_kurasi
+196,Pendidikan,Media visual dapat membantu menjelaskan konsep yang sulit dibayangkan jika ilustrasinya sesuai dengan materi.,0,sintetis_v4_kurasi
+197,Pendidikan,Perbedaan capaian akademik tidak dapat semata-mata diatribusikan pada motivasi individual tanpa mempertimbangkan kondisi pembelajaran.,1,sintetis_v4_kurasi
+197,Pendidikan,Perbedaan hasil belajar tidak bisa dijelaskan hanya dari motivasi masing-masing siswa. Kondisi pembelajaran juga perlu dipertimbangkan.,0,sintetis_v4_kurasi
+198,Pendidikan,Instruksi yang memuat terlalu banyak tahapan secara simultan berpotensi menambah beban pemrosesan informasi peserta didik.,1,sintetis_v4_kurasi
+198,Pendidikan,Petunjuk yang berisi terlalu banyak langkah sekaligus bisa membuat peserta didik kesulitan memproses informasi.,0,sintetis_v4_kurasi
+199,Pendidikan,Asesmen diagnostik digunakan untuk mengidentifikasi pengetahuan awal dan kesulitan peserta didik sebelum intervensi pembelajaran dirancang.,1,sintetis_v4_kurasi
+199,Pendidikan,Penilaian diagnostik membantu mengetahui apa yang sudah dipahami peserta didik dan apa yang masih sulit bagi mereka. Informasi ini digunakan sebelum kegiatan bantuan belajar dirancang.,0,sintetis_v4_kurasi
+200,Ekonomi,Perubahan preferensi konsumen dapat menggeser permintaan suatu produk meskipun tingkat harga tidak mengalami penyesuaian.,1,sintetis_v4_kurasi
+200,Ekonomi,"Permintaan terhadap suatu produk bisa berubah jika selera konsumen berubah, meskipun harga tetap sama.",0,sintetis_v4_kurasi
+201,Ekonomi,Diversifikasi sumber pendapatan bertujuan mengurangi ketergantungan terhadap satu aktivitas ekonomi yang memiliki potensi fluktuasi.,1,sintetis_v4_kurasi
+201,Ekonomi,Memiliki beberapa sumber penghasilan bertujuan mengurangi ketergantungan pada satu kegiatan ekonomi yang hasilnya bisa naik turun.,0,sintetis_v4_kurasi
+202,Ekonomi,Pertumbuhan pendapatan nominal sebesar 10% tidak selalu ekuivalen dengan peningkatan daya beli sebesar 10%.,1,sintetis_v4_kurasi
+202,Ekonomi,Kenaikan pendapatan dalam angka uang sebesar 10% tidak selalu berarti kemampuan membeli barang juga naik sebesar 10%.,0,sintetis_v4_kurasi
+203,Ekonomi,Evaluasi kelayakan investasi mencakup identifikasi manfaat yang diharapkan serta pengeluaran yang harus ditanggung selama periode pelaksanaan.,1,sintetis_v4_kurasi
+203,Ekonomi,"Untuk menilai apakah investasi layak, kita perlu melihat manfaat yang diharapkan dan biaya yang harus dibayar selama investasi dijalankan.",0,sintetis_v4_kurasi
+204,Ekonomi,Peningkatan biaya produksi berpotensi mengurangi margin keuntungan apabila produsen tidak melakukan penyesuaian harga jual.,1,sintetis_v4_kurasi
+204,Ekonomi,Biaya produksi yang naik bisa mengurangi bagian keuntungan jika produsen tidak mengubah harga jual.,0,sintetis_v4_kurasi
+205,Ekonomi,Asimetri informasi terjadi apabila pelaku transaksi memiliki akses informasi yang tidak setara terhadap objek pertukaran.,1,sintetis_v4_kurasi
+205,Ekonomi,Asimetri informasi terjadi ketika pihak-pihak yang melakukan transaksi tidak memiliki informasi yang sama tentang barang atau jasa yang ditukar.,0,sintetis_v4_kurasi
+206,Ekonomi,Restrukturisasi alokasi anggaran dimaksudkan untuk menyesuaikan pengeluaran dengan perubahan prioritas kebutuhan organisasi.,1,sintetis_v4_kurasi
+206,Ekonomi,Pengaturan ulang anggaran bertujuan menyesuaikan pengeluaran dengan kebutuhan organisasi yang kini lebih diutamakan.,0,sintetis_v4_kurasi
+207,Ekonomi,"Kebijakan subsidi dapat memengaruhi harga yang dibayarkan konsumen, tetapi efektivitasnya bergantung pada mekanisme distribusi.",1,sintetis_v4_kurasi
+207,Ekonomi,"Subsidi dapat memengaruhi harga yang dibayar konsumen. Namun, keberhasilannya bergantung pada cara subsidi dibagikan.",0,sintetis_v4_kurasi
+208,Ekonomi,Peningkatan produktivitas tenaga kerja tidak secara otomatis menghasilkan peningkatan kesejahteraan apabila manfaatnya tidak terdistribusi secara merata.,1,sintetis_v4_kurasi
+208,Ekonomi,Pekerja yang menjadi lebih produktif tidak otomatis menjadi lebih sejahtera jika manfaat peningkatan itu tidak dibagikan secara merata.,0,sintetis_v4_kurasi
+209,Ekonomi,Estimasi permintaan memerlukan penyesuaian terhadap perubahan musiman agar hasil proyeksi tidak terlalu dipengaruhi oleh periode tertentu.,1,sintetis_v4_kurasi
+209,Ekonomi,Perkiraan permintaan perlu memperhitungkan perubahan musiman agar hasilnya tidak terlalu dipengaruhi oleh satu periode saja.,0,sintetis_v4_kurasi
+210,Sosial,Keterlibatan komunitas dalam perumusan kebijakan dapat meningkatkan kesesuaian program dengan kebutuhan yang diidentifikasi warga.,1,sintetis_v4_kurasi
+210,Sosial,Melibatkan masyarakat saat menyusun kebijakan bisa membuat program lebih sesuai dengan kebutuhan yang ditemukan warga.,0,sintetis_v4_kurasi
+211,Sosial,Representasi kelompok minoritas dalam proses pengambilan keputusan tidak menjamin bahwa seluruh kepentingan mereka akan terakomodasi.,1,sintetis_v4_kurasi
+211,Sosial,Keikutsertaan wakil kelompok minoritas dalam pengambilan keputusan tidak menjamin semua kebutuhan kelompok itu akan dipenuhi.,0,sintetis_v4_kurasi
+212,Sosial,Perbedaan tingkat partisipasi antarwilayah dapat dipengaruhi oleh akses terhadap layanan komunikasi dan ketersediaan waktu masyarakat.,1,sintetis_v4_kurasi
+212,Sosial,Tingkat keikutsertaan masyarakat bisa berbeda di tiap wilayah karena perbedaan akses komunikasi dan waktu yang tersedia bagi warga.,0,sintetis_v4_kurasi
+213,Sosial,Pengumpulan informasi melalui wawancara mendalam memungkinkan peneliti memahami pengalaman subjektif partisipan secara lebih terperinci.,1,sintetis_v4_kurasi
+213,Sosial,Wawancara mendalam membantu peneliti memahami pengalaman pribadi peserta dengan lebih terperinci.,0,sintetis_v4_kurasi
+214,Sosial,Asosiasi antara dua fenomena sosial tidak dengan sendirinya mengonfirmasi adanya hubungan kausal yang langsung.,1,sintetis_v4_kurasi
+214,Sosial,Dua fenomena sosial yang saling berkaitan belum tentu memiliki hubungan sebab dan akibat secara langsung.,0,sintetis_v4_kurasi
+215,Sosial,Pelaksanaan program berbasis komunitas memerlukan koordinasi antara penyelenggara dengan warga yang menjadi kelompok sasaran.,1,sintetis_v4_kurasi
+215,Sosial,Program yang melibatkan masyarakat membutuhkan koordinasi antara penyelenggara dan warga yang menjadi sasaran program.,0,sintetis_v4_kurasi
+216,Sosial,Hasil survei terhadap 100 responden tidak secara otomatis dapat digeneralisasikan kepada seluruh populasi tanpa memperhatikan metode pengambilan sampel.,1,sintetis_v4_kurasi
+216,Sosial,Hasil survei terhadap 100 responden tidak otomatis berlaku untuk seluruh populasi. Cara memilih sampel harus diperhatikan.,0,sintetis_v4_kurasi
+217,Sosial,Persepsi masyarakat terhadap kebijakan berpotensi berubah setelah memperoleh informasi tambahan mengenai tujuan dan prosedur pelaksanaannya.,1,sintetis_v4_kurasi
+217,Sosial,Pandangan masyarakat terhadap suatu kebijakan bisa berubah setelah mendapat informasi tambahan tentang tujuan dan cara pelaksanaannya.,0,sintetis_v4_kurasi
+218,Sosial,Penggunaan terminologi administratif yang kompleks dapat menghambat akses masyarakat terhadap informasi layanan publik.,1,sintetis_v4_kurasi
+218,Sosial,Istilah administrasi yang rumit bisa menyulitkan masyarakat mendapatkan informasi tentang layanan publik.,0,sintetis_v4_kurasi
+219,Sosial,Ketersediaan mekanisme pengaduan tidak menjamin penyelesaian masalah apabila tindak lanjut terhadap laporan masyarakat tidak dilakukan.,1,sintetis_v4_kurasi
+219,Sosial,Adanya tempat untuk menyampaikan pengaduan tidak menjamin masalah selesai jika laporan warga tidak ditindaklanjuti.,0,sintetis_v4_kurasi

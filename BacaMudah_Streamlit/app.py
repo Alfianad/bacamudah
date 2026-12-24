@@ -1,4 +1,4 @@
-"""BacaMudah Agent V2 — inferensi memakai checkpoint IndoBERT hasil fine-tuning."""
+"""BacaMudah Agent V4 — inferensi memakai checkpoint IndoBERT hasil fine-tuning."""
 import json
 import time
 
@@ -7,6 +7,7 @@ import streamlit as st
 
 from bacamudah.agent import label, run_agent
 from bacamudah.data import MODEL_DIR
+from bacamudah.adapter import ADAPTER_DIR, adapter_ready, adapter_url, adapter_path, resolve_adapter
 from bacamudah.cloud import (local_ready, remote_config, cloud_enabled, fetch_metrics, resolve_snapshot,
                              release_config, valid_release_url, release_path, resolve_release)
 
@@ -15,6 +16,9 @@ st.set_page_config(page_title="BacaMudah Agent", page_icon="📖", layout="wide"
 repo_id, remote_revision = remote_config()
 release_url = release_config()
 cloud_mode = cloud_enabled()
+qwen_release = adapter_url()
+qwen_ready = adapter_ready() or bool(qwen_release and valid_release_url(qwen_release))
+qwen_source = "" if adapter_ready() else qwen_release
 remote_error = None
 
 @st.cache_data(show_spinner=False, ttl=300)
@@ -49,9 +53,10 @@ def load_readability(checkpoint_revision, repo, rev, release):
     return ReadabilityModel(model_dir, low_memory=cloud_mode)
 
 @st.cache_resource(show_spinner=False, max_entries=1)
-def load_simplifier(mode, low_memory):
+def load_simplifier(mode, low_memory, adapter_source, adapter_revision):
     from bacamudah.models import Simplifier
-    return Simplifier(mode, low_memory=low_memory)
+    adapter_dir = resolve_adapter(adapter_source) if mode == "Fine-tuned Qwen (0.5B)" else None
+    return Simplifier(mode, low_memory=low_memory, adapter_dir=adapter_dir)
 
 EXAMPLES = {
     "— Pilih contoh teks —": "",
@@ -68,7 +73,8 @@ for key, value in {
     if key not in st.session_state:
         st.session_state[key] = value
 
-revision = source_release or ((str(metrics_file), metrics_file.stat().st_mtime_ns) if ready else None)
+qwen_revision = qwen_source or ((ADAPTER_DIR / "adapter_model.safetensors").stat().st_mtime_ns if adapter_ready() else None)
+revision = (4, qwen_revision, source_release or ((str(metrics_file), metrics_file.stat().st_mtime_ns) if ready else None))
 if st.session_state["result_revision"] != revision:
     st.session_state["result"] = None
 
@@ -93,14 +99,21 @@ with st.sidebar:
     st.caption("NLP Agent · Bahasa Indonesia")
     st.divider()
     st.subheader("Pengaturan inferensi")
-    mode = st.selectbox("Model penyederhana", ["Cepat (0.5B)"] if cloud_mode else ["Cepat (0.5B)", "Kualitas (1.5B)"],
-                        help="Model 0.5B lebih ringan, tetapi kualitas parafrasa bisa lebih rendah.")
-    if cloud_mode:
-        max_rounds = 1
-        st.caption("Mode cloud: Qwen 0.5B, satu putaran untuk menghemat memori dan waktu.")
+    choices = ["Cepat (0.5B)"] if cloud_mode else ["Cepat (0.5B)", "Kualitas (1.5B)"]
+    if qwen_ready:
+        choices.insert(0, "Fine-tuned Qwen (0.5B)")
+    mode = st.selectbox("Model penyederhana", choices,
+                        help="Fine-tuned Qwen memakai adapter hasil training khusus. 1.5B memerlukan RAM lebih besar.")
+    if qwen_ready:
+        st.success("Adapter Qwen tersedia / dikonfigurasi")
     else:
-        max_rounds = st.slider("Maksimal putaran", 1, 3, 1,
-                               help="Satu putaran untuk mengurangi waktu. Input mudah tidak memanggil Qwen.")
+        st.warning("Qwen masih model umum. Latih adapter lewat notebook V4 untuk model khusus.")
+    strategy = st.selectbox("Strategi penyederhanaan", ["Hemat waktu (1 putaran)", "Seimbang (2 putaran)", "Lebih teliti (3 putaran)"],
+                            help="Jumlah maksimum percobaan Qwen. Berhenti lebih awal saat IndoBERT menilai hasil mudah.")
+    max_rounds = {"Hemat waktu (1 putaran)": 1, "Seimbang (2 putaran)": 2, "Lebih teliti (3 putaran)": 3}[strategy]
+    st.caption("Aturan kosakata dicoba dulu; Qwen digunakan hanya jika masih diperlukan.")
+    if cloud_mode:
+        st.caption("Mode cloud memakai Qwen 0.5B. Putaran tambahan dapat menambah waktu.")
     st.divider()
     st.subheader("Model keterbacaan")
     st.markdown("IndoBERT hasil fine-tuning")
@@ -156,7 +169,7 @@ with analysis_tab:
 
                 def generate(original, previous, attempt):
                     with st.spinner(f"Penyederhanaan putaran {attempt} · {mode}"):
-                        return load_simplifier(mode, cloud_mode).simplify(original, previous, attempt)
+                        return load_simplifier(mode, cloud_mode, qwen_source, qwen_revision).simplify(original, previous, attempt)
 
                 with st.spinner("Menganalisis teks dan memverifikasi hasil..."):
                     result = run_agent(text, max_rounds, assessor.score, generate, assessor.count_tokens)
@@ -180,7 +193,7 @@ with analysis_tab:
         if result is None:
             with st.container(border=True):
                 st.info("Hasil akan tampil setelah analisis.")
-                st.caption("Teks yang sudah dinilai mudah dipertahankan.")
+                st.caption("Teks mudah dipertahankan. Untuk teks sulit, agen mencoba aturan kosakata dan perbaikan adaptif.")
         else:
             (st.success if result["akhir"] < 0.5 else st.warning)(result["status"])
             st.text_area("Hasil penyederhanaan", value=result["hasil"], height=300,
@@ -196,24 +209,41 @@ with analysis_tab:
         a, b, c, d = st.columns(4)
         a.metric("Kelas awal", label(result["awal"]), f"{result['awal']:.1%} sulit", delta_color="off")
         b.metric("Kelas akhir", label(result["akhir"]), f"{result['akhir']:.1%} sulit", delta_color="off")
-        c.metric("Putaran", len(result["trace"]) - 1)
+        c.metric("Putaran Qwen", result["putaran_qwen"])
         d.metric("Total waktu", f"{result['total_seconds']:.2f} s")
-        st.caption(f"Perangkat: {result['device']} · pengaturan Qwen: {result['mode']} · akses checkpoint: {result['load_seconds']:.2f} s. "
+        st.caption(f"Perubahan estimasi sulit: {(result['awal'] - result['akhir']) * 100:+.1f} poin persentase (penurunan bernilai positif).")
+        st.caption(f"Metode terpilih: {result['metode']} · Perangkat: {result['device']} · pengaturan Qwen: {result['mode']} · akses checkpoint: {result['load_seconds']:.2f} s. "
                    "Waktu generasi pertama dapat mencakup unduhan dan pemuatan Qwen.")
         score_df = pd.DataFrame(result["trace"])
         score_df["Estimasi sulit (%)"] = score_df["skor_sulit"] * 100
+        score_df["Kandidat"] = range(len(score_df))
         valid = score_df.dropna(subset=["Estimasi sulit (%)"])
         if len(valid) > 1:
-            st.line_chart(valid.set_index("putaran")[["Estimasi sulit (%)"]])
+            st.line_chart(valid.set_index("Kandidat")[["Estimasi sulit (%)"]])
         else:
             st.progress(float(result["akhir"]), text=f"Estimasi sulit: {result['akhir']:.1%}")
-        trace = score_df[["putaran", "label", "skor_sulit", "status", "generate_s", "score_s"]].copy()
+        trace = score_df[["metode", "putaran", "label", "skor_sulit", "status", "generate_s", "score_s"]].copy()
         trace["skor_sulit"] = trace["skor_sulit"].map(lambda x: "—" if pd.isna(x) else f"{x:.1%}")
         for col in ["generate_s", "score_s"]:
             trace[col] = trace[col].map(lambda x: "—" if pd.isna(x) else f"{x:.2f}")
-        trace.columns = ["Putaran", "Kelas", "Estimasi sulit", "Keputusan", "Generasi (s)", "Penilaian (s)"]
+        trace.columns = ["Metode", "Putaran Qwen", "Kelas", "Estimasi sulit", "Keputusan", "Generasi (s)", "Penilaian (s)"]
+        st.markdown("#### Perbandingan struktur teks")
+        before, after = result["struktur_awal"], result["struktur_akhir"]
+        a, b, c = st.columns(3)
+        a.metric("Jumlah kata", after["words"], after["words"] - before["words"], delta_color="off")
+        b.metric("Rata-rata kata/kalimat", f'{after["words_per_sentence"]:.1f}',
+                 f'{after["words_per_sentence"] - before["words_per_sentence"]:+.1f}', delta_color="off")
+        c.metric("Ungkapan formal terdeteksi", after["formal_terms"],
+                 after["formal_terms"] - before["formal_terms"], delta_color="off")
+        st.caption("Indikator struktur bersifat deskriptif; jumlah kata lebih sedikit tidak otomatis berarti makna lebih baik.")
         st.markdown("#### Riwayat verifikasi")
         st.dataframe(trace, hide_index=True, use_container_width=True)
+        with st.expander("Lihat teks tiap kandidat (termasuk yang ditolak)"):
+            for item in result["trace"][1:]:
+                if item.get("candidate") is not None:
+                    mark = f"{item['skor_sulit']:.1%} sulit" if item["skor_sulit"] is not None else item["status"]
+                    st.markdown(f"**{item['metode']} · Putaran {item['putaran']} · {mark}**")
+                    st.text(item["candidate"])
         st.caption("Skor merupakan estimasi model, bukan standar keterbacaan. Bandingkan hasil dengan sumber.")
 
 with evaluation_tab:
@@ -263,7 +293,45 @@ with evaluation_tab:
                                file_name="metrics.json", mime="application/json")
         except (KeyError, ValueError, OSError) as exc:
             st.error(f"File evaluasi belum sesuai versi aplikasi: {exc}")
-    st.warning("320 teks sintetis berlabel demonstrasi; hasil held-out internal belum menunjukkan validitas pada jurnal nyata.")
+    st.warning("Dataset proyek V4 berisi 440 teks sintetis. Angka pada tabel di atas mengikuti checkpoint yang benar-benar dimuat (V2 atau V4); belum ada validasi ilmiah pada teks jurnal nyata.")
+    st.divider()
+    st.subheader("Fine-tuning Qwen (LoRA)")
+    qwen_metrics = (adapter_path(qwen_source) if qwen_source else ADAPTER_DIR) / "training_metrics.json"
+    if qwen_source and not qwen_metrics.is_file():
+        if st.button("Unduh adapter Qwen & tampilkan evaluasi"):
+            try:
+                with st.spinner("Mengunduh adapter Qwen..."):
+                    qwen_metrics = resolve_adapter(qwen_source) / "training_metrics.json"
+            except Exception as exc:
+                st.error(f"Adapter gagal dimuat: {exc}")
+    if qwen_metrics.is_file():
+        try:
+            qm = json.loads(qwen_metrics.read_text(encoding="utf-8"))
+            a,b,c,d = st.columns(4)
+            a.metric("Pasangan latih", qm["train_pairs"])
+            b.metric("Pasangan validasi", qm["validation_pairs"])
+            c.metric("Pasangan uji", qm["test_pairs"])
+            d.metric("Test loss", f'{qm["test_loss"]:.3f}')
+            st.line_chart(pd.DataFrame(qm["history"]).set_index("epoch")[["train_loss","val_loss"]])
+            st.caption("Perbandingan model dasar vs adapter pada contoh uji yang sama. Overlap kata bukan ukuran kebenaran makna.")
+            comparison = pd.DataFrame({
+                "Model": ["Qwen dasar","Qwen fine-tuned"],
+                "Overlap F1 kata": [qm["base_reference_overlap"],qm["adapter_reference_overlap"]],
+                "Angka dipertahankan": [qm["base_number_preservation"],qm["adapter_number_preservation"]],
+            })
+            st.dataframe(comparison,hide_index=True,use_container_width=True)
+            challenge = qwen_metrics.parent/"challenge_generation.csv"
+            if challenge.is_file():
+                st.markdown("**Contoh independen (bukan data training)**")
+                st.dataframe(pd.read_csv(challenge),hide_index=True,use_container_width=True)
+            predictions = qwen_metrics.parent/"test_generations.csv"
+            if predictions.is_file():
+                st.dataframe(pd.read_csv(predictions)[["source","target","base_output","adapter_output"]],hide_index=True)
+                st.download_button("Unduh perbandingan hasil Qwen (.csv)",predictions.read_bytes(),"test_generations.csv","text/csv")
+        except (KeyError,ValueError,OSError) as exc:
+            st.error(f"Metrik Qwen tidak dapat dibaca: {exc}")
+    else:
+        st.info("Latih Qwen di notebook V4 untuk menghasilkan adapter dan metrik asli.")
 
 with about_tab:
     st.subheader("Alur kerja")
@@ -271,11 +339,11 @@ with about_tab:
         "1. **Training offline** — Fine-tune encoder IndoBERT dan classification head. Simpan checkpoint terbaik menurut validasi.\n"
         "2. **Tokenisasi dan penilaian** — WordPiece dan checkpoint IndoBERT menghasilkan estimasi kelas mudah atau sulit.\n"
         "3. **Keputusan** — Teks mudah dikembalikan tanpa memanggil model generatif.\n"
-        "4. **Penyederhanaan** — Qwen menulis ulang teks sulit dengan anggaran token adaptif.\n"
-        "5. **Verifikasi** — Periksa panjang dan angka, lalu klasifikasikan kembali hasilnya.\n"
-        "6. **Output** — Kembalikan kandidat yang lolos dan lebih mudah, atau teks asli."
+        "4. **Penyederhanaan hibrida** — Aturan kosakata dicoba terlebih dahulu; Qwen memperbaiki dengan strategi berbeda jika masih dinilai sulit.\n"
+        "5. **Verifikasi** — Periksa panjang, angka, singkatan, dan penanda negasi; tolak duplikasi, kemudian klasifikasikan kembali hasilnya.\n"
+        "6. **Output** — Pilih kandidat terbaik, berhenti ketika dinilai mudah, atau tampilkan status jujur jika hasil tetap sulit."
     )
     st.markdown("**Model:** [IndoBERT](https://huggingface.co/indobenchmark/indobert-base-p1) · "
                 "[Qwen 0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · "
                 "[Qwen 1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)")
-    st.caption("Pengecekan angka dan keterbacaan bukan jaminan semua makna dipertahankan.")
+    st.caption("Pengecekan angka, singkatan, negasi, dan keterbacaan bukan jaminan semua makna dipertahankan.")

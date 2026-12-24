@@ -8,16 +8,16 @@ from bacamudah.agent import GenerationLimitError, run_agent
 class DatasetTests(unittest.TestCase):
     def test_pairs_and_balance(self):
         raw = pd.read_csv(DATA_PATH)
-        assert len(raw) == 320
-        self.assertEqual(raw.label.value_counts().to_dict(), {0: 160, 1: 160})
+        assert len(raw) == 440
+        self.assertEqual(raw.label.value_counts().to_dict(), {0: 220, 1: 220})
         self.assertEqual(len(raw), raw.teks.nunique())
         train, valid, test = split_dataset()
-        self.assertEqual([len(x) for x in (train, valid, test)], [224, 48, 48])
+        self.assertEqual([len(x) for x in (train, valid, test)], [308, 66, 66])
         groups = [set(x.pair_id) for x in (train, valid, test)]
         self.assertFalse(groups[0] & groups[1] or groups[0] & groups[2] or groups[1] & groups[2])
         for d in (train, valid, test):
             self.assertEqual(d.label.value_counts().to_dict(), {0: len(d)//2, 1: len(d)//2})
-            self.assertEqual(d.domain.nunique(), 5)
+            self.assertEqual(d.domain.nunique(), 6)
 
     def test_split_reproducible(self):
         self.assertEqual(

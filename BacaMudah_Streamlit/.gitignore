@@ -9,3 +9,6 @@ artifacts/
 *.safetensors
 *.bin
 checkpoint_indobert.zip
+
+checkpoint_qwen_v4.zip
+checkpoint_indobert_v4.zip
