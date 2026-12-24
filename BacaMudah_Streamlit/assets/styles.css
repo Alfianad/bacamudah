@@ -1,0 +1,177 @@
+/* BacaMudah — understated editorial workspace. Theme covers native widgets. */
+:root {
+  --bm-ink: #172554;
+  --bm-muted: #64748b;
+  --bm-line: #e2e8f0;
+  --bm-paper: #ffffff;
+  --bm-surface: #f1f5f9;
+  --bm-blue: #2563eb;
+}
+[data-testid="stMainBlockContainer"], .block-container {
+  max-width: 1160px;
+  padding-top: 2.2rem;
+  padding-bottom: 3rem;
+}
+.bm-brand {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  letter-spacing: -.075em;
+  color: var(--bm-ink);
+  line-height: 1.15;
+  margin: 0;
+}
+.bm-brand span { color: var(--bm-blue); }
+.bm-nav-rule { height: 1px; background: var(--bm-line); margin: .1rem 0 .8rem; }
+.st-key-bm_topnav [data-testid="stButton"] button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #52617d;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: normal;
+}
+.st-key-bm_topnav [data-testid="stButton"] button:hover {
+  color: var(--bm-blue);
+  background: #f1f5ff;
+}
+.st-key-bm_topnav [data-testid="stButton"] button[kind="primary"],
+.st-key-bm_topnav [data-testid="stBaseButton-primary"] {
+  background: #eaf1ff;
+  color: var(--bm-blue);
+  border-color: transparent;
+}
+.st-key-bm_topnav [data-testid="stPopover"] button {
+  border-color: var(--bm-line);
+  border-radius: 7px;
+  font-weight: 600;
+  min-height: 42px;
+}
+.bm-footer {
+  border-top: 1px solid var(--bm-line);
+  color: var(--bm-muted);
+  font-size: .78rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  line-height: 1.5;
+}
+.bm-heading {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  color: var(--bm-ink);
+  margin: 0;
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.bm-intro {
+  color: var(--bm-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: .65rem 0 1.1rem;
+  max-width: 46rem;
+}
+.bm-section-heading {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0 0 .2rem;
+  color: var(--bm-ink);
+  letter-spacing: -.015em;
+}
+.bm-result {
+  padding: .85rem 1rem;
+  background: var(--bm-paper);
+  border: 1px solid var(--bm-line);
+  border-radius: 8px;
+  min-height: 295px;
+  max-height: 420px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--bm-ink);
+}
+.bm-result.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  background: #f8fafc;
+  color: var(--bm-muted);
+  line-height: 1.55;
+}
+.bm-result.empty span { max-width: 18rem; }
+.bm-status {
+  border-left: 3px solid #2563eb;
+  padding: .5rem .7rem;
+  border-radius: 0 5px 5px 0;
+  background: #eff6ff;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: #1e40af;
+}
+.bm-status.caution {
+  background: #f7efe1;
+  color: #77532c;
+  border-color: #be925d;
+}
+.bm-candidate {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: .65rem .9rem;
+  background: #f8fafc;
+  border-left: 2px solid var(--bm-line);
+  font-size: .93rem;
+  line-height: 1.6;
+  border-radius: 0 6px 6px 0;
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background: var(--bm-paper);
+  border-radius: 12px;
+  border-color: var(--bm-line);
+}
+[data-testid="stTextArea"] textarea {
+  background: var(--bm-paper);
+  color: var(--bm-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+  padding: .75rem .9rem;
+  resize: vertical;
+}
+[data-testid="stTextArea"] textarea::placeholder { color: #64748b; }
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button {
+  border-radius: 7px;
+  font-weight: 600;
+  min-height: 42px;
+}
+[data-testid="stMetricLabel"] { color: var(--bm-muted); }
+[data-testid="stMetricValue"] {
+  font-weight: 550;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+[data-testid="stExpander"] details {
+  border-color: var(--bm-line);
+  border-radius: 8px;
+}
+hr { border-color: var(--bm-line); }
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"], .block-container { padding-top: 2.2rem; }
+  .bm-heading { font-size: 2.1rem; }
+  .st-key-bm_topnav [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap !important;
+    gap: .5rem !important;
+  }
+  .st-key-bm_topnav [data-testid="column"],
+  .st-key-bm_topnav [data-testid="stColumn"] {
+    flex: 1 1 calc(50% - .5rem) !important;
+    min-width: 0 !important;
+  }
+  .st-key-bm_topnav [data-testid="column"]:first-child,
+  .st-key-bm_topnav [data-testid="stColumn"]:first-child {
+    flex-basis: 100% !important;
+  }
+  .bm-result { min-height: 220px; }
+}
