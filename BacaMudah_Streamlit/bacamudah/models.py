@@ -19,28 +19,29 @@ def get_device():
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def configure_cpu(device):
+def configure_cpu(device, low_memory=False):
     # Hindari terlalu banyak thread untuk inferensi satu kalimat; bisa diubah via environment.
     if device.type == "cpu":
-        default = min(os.cpu_count() or 1, 8)
+        default = min(os.cpu_count() or 1, 2 if low_memory else 8)
         threads = int(os.environ.get("BACAMUDAH_THREADS", default))
         torch.set_num_threads(max(1, threads))
 
 
 class ReadabilityModel:
     """BertForSequenceClassification hasil fine-tuning, hanya inferensi."""
-    def __init__(self, model_dir=MODEL_DIR):
+    def __init__(self, model_dir=MODEL_DIR, low_memory=False):
         if not (model_dir / "metrics.json").is_file():
             raise FileNotFoundError(
                 "Checkpoint IndoBERT belum siap. Jalankan train.py atau notebook Colab, "
                 "lalu ekstrak folder artifacts/indobert_readability di folder proyek."
             )
-        self.device = get_device()
-        configure_cpu(self.device)
+        self.device = torch.device("cpu") if low_memory else get_device()
+        configure_cpu(self.device, low_memory)
         self.lock = RLock()
         self.tokenizer = BertTokenizer.from_pretrained(model_dir, local_files_only=True)
         self.model = BertForSequenceClassification.from_pretrained(
-            model_dir, local_files_only=True
+            model_dir, local_files_only=True,
+            **({"torch_dtype": torch.bfloat16, "low_cpu_mem_usage": True} if low_memory else {}),
         ).to(self.device)
         self.model.eval()
         self.evaluation = json.loads((model_dir / "metrics.json").read_text(encoding="utf-8"))
@@ -56,7 +57,7 @@ class ReadabilityModel:
             if encoded.input_ids.size(-1) > MAX_TOKENS:
                 raise ValueError(f"Input terlalu panjang (maks. {MAX_TOKENS} token).")
             logits = self.model(**encoded).logits
-            return float(torch.softmax(logits, dim=-1)[0, self.difficulty_index].item())
+            return float(torch.softmax(logits.float(), dim=-1)[0, self.difficulty_index].item())
 
 
 def output_budget(source_token_count):
@@ -66,14 +67,16 @@ def output_budget(source_token_count):
 
 class Simplifier:
     """Generator Qwen yang dimuat hanya jika input dinilai sulit."""
-    def __init__(self, mode="Cepat (0.5B)"):
-        self.device = get_device()
-        configure_cpu(self.device)
+    def __init__(self, mode="Cepat (0.5B)", low_memory=False):
+        self.device = torch.device("cpu") if low_memory else get_device()
+        configure_cpu(self.device, low_memory)
         self.lock = RLock()
         name = GENERATORS[mode]
         self.tokenizer = AutoTokenizer.from_pretrained(name)
-        dtype = torch.float16 if self.device.type == "cuda" else torch.float32
-        self.model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=dtype).to(self.device)
+        dtype = torch.bfloat16 if low_memory else (torch.float16 if self.device.type == "cuda" else torch.float32)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            name, torch_dtype=dtype, **({"low_cpu_mem_usage": True} if low_memory else {})
+        ).to(self.device)
         self.model.eval()
 
     def simplify(self, original, previous, attempt):

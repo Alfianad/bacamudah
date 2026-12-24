@@ -4,3 +4,8 @@ __pycache__/
 .pytest_cache/
 HF_HOME/
 artifacts/
+.streamlit/secrets.toml
+.env
+*.safetensors
+*.bin
+checkpoint_indobert.zip

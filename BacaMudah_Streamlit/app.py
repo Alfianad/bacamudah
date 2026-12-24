@@ -7,24 +7,51 @@ import streamlit as st
 
 from bacamudah.agent import label, run_agent
 from bacamudah.data import MODEL_DIR
+from bacamudah.cloud import (local_ready, remote_config, cloud_enabled, fetch_metrics, resolve_snapshot,
+                             release_config, valid_release_url, release_path, resolve_release)
 
 st.set_page_config(page_title="BacaMudah Agent", page_icon="📖", layout="wide")
 
-metrics_file = MODEL_DIR / "metrics.json"
-ready = metrics_file.is_file() and (
-    (MODEL_DIR / "model.safetensors").is_file() or
-    (MODEL_DIR / "model.safetensors.index.json").is_file()
-) and (MODEL_DIR / "config.json").is_file()
+repo_id, remote_revision = remote_config()
+release_url = release_config()
+cloud_mode = cloud_enabled()
+remote_error = None
 
-@st.cache_resource(show_spinner=False)
-def load_readability(checkpoint_revision):
-    from bacamudah.models import ReadabilityModel
-    return ReadabilityModel()
+@st.cache_data(show_spinner=False, ttl=300)
+def remote_metrics_path(repo, rev):
+    return str(fetch_metrics(repo, rev))
+
+metrics_file = MODEL_DIR / "metrics.json"
+ready = local_ready()
+source_repo = ""
+source_revision = ""
+source_release = ""
+if not ready and release_url:
+    if valid_release_url(release_url):
+        source_release = release_url
+        ready = True
+        metrics_file = release_path(release_url) / "metrics.json"
+    else:
+        remote_error = "URL harus berupa link langsung asset ZIP dari GitHub Releases."
+if not ready and repo_id:
+    try:
+        from pathlib import Path
+        metrics_file = Path(remote_metrics_path(repo_id, remote_revision))
+        ready = metrics_file.is_file()
+        source_repo, source_revision = repo_id, remote_revision
+    except Exception as exc:
+        remote_error = f"{type(exc).__name__}: {exc}"
 
 @st.cache_resource(show_spinner=False, max_entries=1)
-def load_simplifier(mode):
+def load_readability(checkpoint_revision, repo, rev, release):
+    from bacamudah.models import ReadabilityModel
+    model_dir = resolve_release(release) if release else (resolve_snapshot(repo, rev) if repo else MODEL_DIR)
+    return ReadabilityModel(model_dir, low_memory=cloud_mode)
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_simplifier(mode, low_memory):
     from bacamudah.models import Simplifier
-    return Simplifier(mode)
+    return Simplifier(mode, low_memory=low_memory)
 
 EXAMPLES = {
     "— Pilih contoh teks —": "",
@@ -41,7 +68,7 @@ for key, value in {
     if key not in st.session_state:
         st.session_state[key] = value
 
-revision = metrics_file.stat().st_mtime_ns if ready else None
+revision = source_release or ((str(metrics_file), metrics_file.stat().st_mtime_ns) if ready else None)
 if st.session_state["result_revision"] != revision:
     st.session_state["result"] = None
 
@@ -66,29 +93,37 @@ with st.sidebar:
     st.caption("NLP Agent · Bahasa Indonesia")
     st.divider()
     st.subheader("Pengaturan inferensi")
-    mode = st.selectbox("Model penyederhana", ["Cepat (0.5B)", "Kualitas (1.5B)"],
+    mode = st.selectbox("Model penyederhana", ["Cepat (0.5B)"] if cloud_mode else ["Cepat (0.5B)", "Kualitas (1.5B)"],
                         help="Model 0.5B lebih ringan, tetapi kualitas parafrasa bisa lebih rendah.")
-    max_rounds = st.slider("Maksimal putaran", 1, 3, 1,
-                           help="Satu putaran untuk mengurangi waktu. Input mudah tidak memanggil Qwen.")
+    if cloud_mode:
+        max_rounds = 1
+        st.caption("Mode cloud: Qwen 0.5B, satu putaran untuk menghemat memori dan waktu.")
+    else:
+        max_rounds = st.slider("Maksimal putaran", 1, 3, 1,
+                               help="Satu putaran untuk mengurangi waktu. Input mudah tidak memanggil Qwen.")
     st.divider()
     st.subheader("Model keterbacaan")
     st.markdown("IndoBERT hasil fine-tuning")
     if ready:
-        st.success("Checkpoint tersedia")
+        st.success("URL checkpoint Release dikonfigurasi" if source_release else ("Metadata checkpoint Hub tersedia" if source_repo else "Checkpoint tersedia"))
     else:
         st.warning("Checkpoint belum tersedia")
-    st.caption("Inferensi memakai GPU CUDA jika tersedia; jika tidak, CPU.")
+    st.caption("Mode cloud memakai CPU dan bobot bfloat16." if cloud_mode else "Inferensi memakai GPU CUDA jika tersedia; jika tidak, CPU.")
     st.divider()
-    st.caption("Alfian Akbar Darazat · 1237050068\n\nUAS NLP A · CPMK0503")
+    st.caption("Alfian Akbar Darazat\n\nUAS NLP A · CPMK0503")
 
 st.title("BacaMudah Agent")
 st.markdown("Sederhanakan teks akademik berbahasa Indonesia dengan verifikasi keterbacaan.")
 if not ready:
     st.warning(
-        "Model IndoBERT belum dilatih. Buka Train_IndoBERT_Colab.ipynb di Google Colab "
-        "atau jalankan python train.py. Ekstrak checkpoint yang dihasilkan sehingga folder "
-        "artifacts/indobert_readability berada di sebelah app.py, lalu refresh atau restart aplikasi."
+        "Checkpoint belum ditemukan. Untuk deploy, isi BACAMUDAH_CHECKPOINT_URL pada Secrets Streamlit dengan link GitHub Release ZIP, atau BACAMUDAH_MODEL_REPO dengan model Hugging Face. Untuk lokal, "
+        "ekstrak checkpoint ke artifacts/indobert_readability di sebelah app.py."
     )
+    if remote_error:
+        with st.expander("Detail koneksi checkpoint"):
+            st.code(remote_error)
+elif source_release or source_repo:
+    st.caption("Checkpoint diunduh saat pertama dibutuhkan; proses awal dapat memerlukan waktu.")
 
 analysis_tab, evaluation_tab, about_tab = st.tabs(["Analisis teks", "Evaluasi training", "Cara kerja"])
 
@@ -116,12 +151,12 @@ with analysis_tab:
             try:
                 load_start = time.perf_counter()
                 with st.spinner("Memuat checkpoint IndoBERT (jika belum tersimpan di memori)..."):
-                    assessor = load_readability(revision)
+                    assessor = load_readability(revision, source_repo, source_revision, source_release)
                 load_seconds = time.perf_counter() - load_start
 
                 def generate(original, previous, attempt):
                     with st.spinner(f"Penyederhanaan putaran {attempt} · {mode}"):
-                        return load_simplifier(mode).simplify(original, previous, attempt)
+                        return load_simplifier(mode, cloud_mode).simplify(original, previous, attempt)
 
                 with st.spinner("Menganalisis teks dan memverifikasi hasil..."):
                     result = run_agent(text, max_rounds, assessor.score, generate, assessor.count_tokens)
@@ -184,8 +219,17 @@ with analysis_tab:
 with evaluation_tab:
     st.subheader("Hasil fine-tuning IndoBERT")
     st.markdown("Training dilakukan terpisah. Di sini aplikasi membaca metrik asli dari checkpoint.")
-    if not ready:
-        st.info("Jalankan training dahulu untuk menampilkan grafik dan metrik aktual.")
+    if source_release and not metrics_file.is_file():
+        if st.button("Unduh checkpoint & tampilkan evaluasi"):
+            try:
+                with st.spinner("Mengunduh ZIP checkpoint dari GitHub Release..."):
+                    metrics_file = resolve_release(source_release) / "metrics.json"
+            except Exception as exc:
+                st.error("Checkpoint gagal diunduh. Periksa link Release publik.")
+                with st.expander("Detail kesalahan"):
+                    st.code(f"{type(exc).__name__}: {exc}")
+    if not metrics_file.is_file():
+        st.info("Metrik tersedia setelah checkpoint dimuat.")
     else:
         try:
             evaluation = json.loads(metrics_file.read_text(encoding="utf-8"))
